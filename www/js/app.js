@@ -135,7 +135,7 @@
 
   function vSet(T) {
     const st = state.settings, a = st.anchor, L = T.L, mode = st.mode;
-    const presets = S.PRESETS[mode], cur = st.pattern.join("");
+    const presets = S.patternsFor(mode, L), cur = st.pattern.join("");
     const pi = presets.findIndex(p => p.pattern.join("") === cur);
     const nonOff = [...new Set(st.pattern.filter(c => c !== "O"))];
     const chips = st.pattern.map((c, i) => `<button type="button" class="pchip c-${c}" data-act="chip" data-i="${i}">${CODES[c].label}<small>روز ${fa(i + 1)} چرخه</small></button>`).join("");
@@ -144,11 +144,11 @@
       ? `<div class="grid2"><label class="f">شروع روزکار<input type="time" data-f="dayStart" value="${st.dayStart}"></label><label class="f">شروع شب‌کار<input type="time" data-f="nightStart" value="${st.nightStart}"></label></div>`
       : `<label class="f">ساعت شروع شیفت ۲۴ ساعته<input type="time" data-f="start24" value="${st.start24}"></label>`;
     return `<div class="card"><h2>نوع شیفت</h2><div class="seg"><button type="button" data-act="mode" data-m="12" class="${mode === "12" ? "on" : ""}">۱۲ ساعته (روز / شب)</button><button type="button" data-act="mode" data-m="24" class="${mode === "24" ? "on" : ""}">۲۴ ساعته</button></div>
-      <div class="grid2" style="margin-top:12px"><label class="f">تعداد نفرات هر شیفت (گروه)<input type="number" inputmode="numeric" min="1" max="50" data-f="crew" value="${st.crew}"></label><div></div></div><div style="margin-top:10px">${timeRow}</div></div>
+      <div class="grid2" style="margin-top:12px"><label class="f">تعداد گروه‌ها<input type="number" inputmode="numeric" min="${S.MIN_TEAMS}" max="${S.MAX_TEAMS}" data-f="teams" value="${L}"></label><label class="f">تعداد نفرات هر گروه<input type="number" inputmode="numeric" min="1" max="50" data-f="crew" value="${st.crew}"></label></div><div style="margin-top:10px">${timeRow}</div></div>
       <div class="card"><h2>الگوی چرخش گروه‌ها</h2><label class="f">الگوی آماده<select data-f="preset">${presets.map((p, i) => `<option value="${i}"${i === pi ? " selected" : ""}>${p.name}</option>`).join("")}${pi < 0 ? '<option value="custom" selected>سفارشی</option>' : ""}</select></label>
       <h3>چرخهٔ شیفت (برای تغییر، روی هر روز بزنید)</h3><div class="chips">${chips}</div>
       <div class="row" style="margin-top:8px"><button type="button" class="btn sm sec" data-act="chipAdd">+ روز به چرخه</button><button type="button" class="btn sm sec" data-act="chipDel">− حذف آخرین روز</button></div>
-      <p class="note">طول چرخه = تعداد گروه‌ها (${fa(L)} گروه). هر گروه نسبت به گروه قبلی یک روز عقب‌تر در چرخه است.</p></div>
+      <p class="note">با تغییر «تعداد گروه‌ها»، الگوهای مناسب همان تعداد در فهرست بالا می‌آید (فعلاً ${fa(L)} گروه). هر گروه نسبت به گروه قبلی یک روز عقب‌تر در چرخه است.</p></div>
       <div class="card"><h2>اولین شیفت کاری (مبدأ محاسبه)</h2>
       <p class="note">مشخص کنید یک گروه در چه تاریخی کدام شیفت را شروع می‌کند؛ بقیهٔ روزها، ماه‌ها و سال‌ها از روی آن محاسبه می‌شود.</p>
       <div class="grid3"><label class="f">سال<select data-f="aY">${yearOpts(a.jy)}</select></label><label class="f">ماه<select data-f="aM">${monthOpts(a.jm)}</select></label><label class="f">روز<select data-f="aD">${opts(Array.from({ length: J.monthLength(a.jy, a.jm) }, (_, i) => [i + 1, fa(i + 1)]), a.jd)}</select></label></div>
@@ -274,8 +274,8 @@
       case "levelDel": state.substation.levels.splice(+d.i, 1); commit(); break;
       case "mode": if (d.m !== state.settings.mode) { S.setMode(state, d.m); commit(`الگو به حالت پیش‌فرض ${d.m === "24" ? "۲۴" : "۱۲"} ساعته تنظیم و برنامه دوباره محاسبه شد`); } break;
       case "chip": { const list = S.MODE_CODES[state.settings.mode], i = +d.i, p = state.settings.pattern, old = p[i]; p[i] = list[(list.indexOf(old) + 1) % list.length]; if (!p.some(c => c !== "O")) p[i] = old; commit(); break; }
-      case "chipAdd": if (state.settings.pattern.length < 14) { state.settings.pattern.push("O"); commit(); } break;
-      case "chipDel": if (state.settings.pattern.length > 2) { state.settings.pattern.pop(); if (!state.settings.pattern.some(c => c !== "O")) state.settings.pattern[0] = S.MODE_CODES[state.settings.mode][0]; commit(); } break;
+      case "chipAdd": if (state.settings.pattern.length < S.MAX_TEAMS) { state.settings.pattern.push("O"); commit(); } break;
+      case "chipDel": if (state.settings.pattern.length > S.MIN_TEAMS) { state.settings.pattern.pop(); if (!state.settings.pattern.some(c => c !== "O")) state.settings.pattern[0] = S.MODE_CODES[state.settings.mode][0]; commit(); } break;
       case "clearOvr": if (confirm("همهٔ تغییرات دستی پاک شود؟")) { state.overrides = {}; commit("پاک شد"); } break;
       case "resetAll": if (confirm("همهٔ اطلاعات (پست، پرسنل، تنظیمات) حذف شود؟ این کار قابل بازگشت نیست.")) { state = S.defaultState(); commit("همه چیز پاک شد"); } break;
       case "report": ui.rep.pid = ui.rep.pid || (state.people[0] || {}).id || ""; openSheet({ type: "report" }); break;
@@ -325,7 +325,8 @@
       case "repPid": ui.rep.pid = v; return;
       case "crew": st.crew = Math.max(1, Math.min(50, +v || 1)); break;
       case "dayStart": case "nightStart": case "start24": if (v) st[f] = v; break;
-      case "preset": if (v !== "custom") { st.pattern = S.PRESETS[st.mode][+v].pattern.slice(); } break;
+      case "preset": if (v !== "custom") { const ps = S.patternsFor(st.mode, st.pattern.length); if (ps[+v]) st.pattern = ps[+v].pattern.slice(); } break;
+      case "teams": S.setTeamCount(state, +v); break;
       case "aY": st.anchor.jy = +v; break;
       case "aM": st.anchor.jm = +v; break;
       case "aD": st.anchor.jd = +v; break;
