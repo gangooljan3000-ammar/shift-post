@@ -1,0 +1,7 @@
+{
+  "appId": "ir.substation.shift",
+  "appName": "شیفت پست",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "backgroundColor": "#0e4a7b"
+}

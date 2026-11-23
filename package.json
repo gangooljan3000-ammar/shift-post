@@ -1,0 +1,24 @@
+{
+  "name": "substation-shift",
+  "version": "1.0.0",
+  "private": true,
+  "description": "مدیریت شیفت کاری پست فوق توزیع برق (اندروید، Capacitor)",
+  "scripts": {
+    "test": "node tests/jalali.test.js && node tests/schedule.test.js",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android",
+    "serve": "npx serve www"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/filesystem": "^6.0.1",
+    "@capacitor/share": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.1.2"
+  }
+}
