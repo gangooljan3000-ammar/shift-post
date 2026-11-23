@@ -24,6 +24,36 @@
     ]
   };
 
+  const faN = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const MIN_TEAMS = 2, MAX_TEAMS = 14;
+
+  /* الگوهای پیشنهادی برای «n گروه»: طول چرخه همیشه برابر تعداد گروه‌هاست */
+  function patternsFor(mode, n) {
+    n = Math.max(MIN_TEAMS, Math.min(MAX_TEAMS, Math.round(Number(n)) || MIN_TEAMS));
+    const rep = (c, k) => new Array(k).fill(c), out = [];
+    if (mode === "24") {
+      out.push({ name: `۲۴ ساعت کار، ${faN((n - 1) * 24)} ساعت استراحت (${faN(n)} گروه)`, pattern: ["F"].concat(rep("O", n - 1)) });
+      if (n >= 4) out.push({ name: `۴۸ ساعت کار، ${faN((n - 2) * 24)} ساعت استراحت (${faN(n)} گروه)`, pattern: ["F", "F"].concat(rep("O", n - 2)) });
+    } else {
+      for (let a = 1; 2 * a < n; a++) {
+        const r = n - 2 * a;
+        out.push({ name: `${faN(a)} روز، ${faN(a)} شب، ${faN(r)} استراحت (${faN(n)} گروه)`, pattern: rep("D", a).concat(rep("N", a), rep("O", r)) });
+      }
+      if (!out.length) out.push({ name: `روز، شب بدون استراحت (${faN(n)} گروه)`, pattern: rep("D", n / 2).concat(rep("N", n - n / 2)) });
+    }
+    return out;
+  }
+
+  /* تغییر تعداد گروه‌ها: الگوی چرخش با طول جدید جایگزین می‌شود؛ افرادِ گروهِ حذف‌شده «خودکار» می‌شوند */
+  function setTeamCount(state, n) {
+    const st = state.settings;
+    n = Math.max(MIN_TEAMS, Math.min(MAX_TEAMS, Math.round(Number(n)) || st.pattern.length));
+    if (st.pattern.length === n) return;
+    st.pattern = patternsFor(st.mode, n)[0].pattern.slice();
+    if (!st.pattern.includes(st.anchor.shift)) st.anchor.shift = st.pattern.find(c => c !== "O");
+    st.anchor.team = Math.min(st.anchor.team, n);
+  }
+
   const mod = (a, b) => ((a % b) + b) % b;
   const uid = () => "p" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
 
@@ -170,6 +200,6 @@
     return "";
   }
 
-  const api = { CODES, MODE_CODES, PRESETS, uid, defaultState, normalize, setMode, teamCount, assignTeams, anchorJdn, autoCode, codeOf, dayRoster, monthStats, yearStats, dayWarnings, shiftTimeText, keyOf, mod };
+  const api = { CODES, MODE_CODES, PRESETS, patternsFor, setTeamCount, MIN_TEAMS, MAX_TEAMS, uid, defaultState, normalize, setMode, teamCount, assignTeams, anchorJdn, autoCode, codeOf, dayRoster, monthStats, yearStats, dayWarnings, shiftTimeText, keyOf, mod };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.S = api;
 })(typeof window !== "undefined" ? window : globalThis);
