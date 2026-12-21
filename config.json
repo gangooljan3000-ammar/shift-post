@@ -1,5 +1,19 @@
 {
  "classes": [
-  { "id": "demo", "name": "کلاس نمونه", "subjects": [ { "id": "math", "name": "ریاضی" } ] }
+  {
+   "id": "demo",
+   "name": "کلاس نمونه",
+   "subjects": [
+    {
+     "id": "math",
+     "name": "ریاضی"
+    }
+   ]
+  },
+  {
+   "id": "kmxxqs9ifj5",
+   "name": "دهم انسانی",
+   "subjects": []
+  }
  ]
 }
