@@ -1,0 +1,42 @@
+name: build-lessons-index
+on:
+  push:
+    paths: ['lessons/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Generate lessons.json
+        run: |
+          python3 - <<'PY'
+          import os, re, json, subprocess
+          out = []
+          for root, _, files in os.walk('lessons'):
+              for n in files:
+                  if not n.lower().endswith(('.html', '.htm')):
+                      continue
+                  parts = os.path.relpath(os.path.join(root, n), 'lessons').split(os.sep)
+                  if len(parts) != 3:
+                      continue
+                  p = os.path.join(root, n)
+                  t = open(p, encoding='utf-8', errors='ignore').read(20000)
+                  m = re.search(r'<title[^>]*>(.*?)</title>', t, re.S | re.I)
+                  d = subprocess.run(['git', 'log', '-1', '--format=%cI', '--', p],
+                                     capture_output=True, text=True).stdout.strip()
+                  title = m.group(1).strip() if m and m.group(1).strip() else n.rsplit('.', 1)[0].replace('_', ' ')
+                  out.append({'c': parts[0], 's': parts[1], 'name': n, 'title': title, 'date': d})
+          out.sort(key=lambda x: x['date'], reverse=True)
+          json.dump(out, open('lessons.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add lessons.json
+          git diff --cached --quiet || (git commit -m "update lessons.json" && git push)
