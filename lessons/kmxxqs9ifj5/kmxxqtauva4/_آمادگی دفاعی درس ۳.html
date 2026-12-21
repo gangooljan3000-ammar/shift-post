@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس سوم: انقلاب اسلامی | دبیرستان امام خمینی سوزا</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --primary:#0e5c40;
+    --primary-dark:#08402c;
+    --primary-light:#1b8260;
+    --gold:#c9a227;
+    --gold-light:#f0d878;
+    --red:#a41e22;
+    --cream:#fbf7ee;
+    --text:#1f2a24;
+    --muted:#5a6b62;
+    --glow:0 0 40px rgba(27,130,96,.3);
+    --glass:rgba(255,255,255,.7);
+    --shadow:0 20px 60px rgba(14,92,64,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Vazirmatn',sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(27,130,96,.08), transparent 40%),
+      radial-gradient(circle at 90% 90%, rgba(201,162,39,.08), transparent 40%),
+      linear-gradient(180deg,#f4f9f5 0%, #fbf7ee 100%);
+    color:var(--text);
+    line-height:1.9;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* ==================== HEADER ==================== */
+  header.hero{
+    position:relative;
+    padding:50px 20px 40px;
+    text-align:center;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(240,216,120,.2), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(27,130,96,.4), transparent 50%),
+      linear-gradient(135deg,#042e1f 0%, #08402c 40%, #0e5c40 70%, #1b8260 100%);
+    color:#fff;
+    overflow:hidden;
+    border-bottom:5px solid var(--gold);
+  }
+  header.hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 25% 30%, rgba(255,255,255,.08) 1px, transparent 1px),
+      radial-gradient(circle at 75% 70%, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size:40px 40px, 60px 60px;
+    animation:float 20s linear infinite;
+  }
+  @keyframes float{
+    0%{background-position:0 0, 0 0}
+    100%{background-position:40px 40px, -60px 60px}
+  }
+  header.hero::after{
+    content:"";position:absolute;
+    width:300px;height:300px;
+    border:2px solid rgba(240,216,120,.15);
+    border-radius:50%;
+    top:-150px;left:-100px;
+    animation:pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);opacity:.5}
+    50%{transform:scale(1.1);opacity:.8}
+  }
+  .bismillah{
+    font-size:1.1rem;color:var(--gold-light);
+    margin-bottom:6px;font-weight:500;
+    position:relative;z-index:2;
+    letter-spacing:.5px;
+  }
+  .header-tag{
+    display:inline-block;
+    background:rgba(240,216,120,.15);
+    border:1px solid rgba(240,216,120,.4);
+    padding:4px 16px;border-radius:999px;
+    font-size:.75rem;color:var(--gold-light);
+    margin-bottom:14px;font-weight:600;
+    position:relative;z-index:2;
+    backdrop-filter:blur(10px);
+  }
+  header.hero h1{
+    font-size:2.5rem;font-weight:900;
+    margin:10px 0 8px;
+    text-shadow:0 4px 20px rgba(0,0,0,.4);
+    position:relative;z-index:2;
+    letter-spacing:-.5px;
+  }
+  header.hero h1 span{
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    display:inline-block;
+    filter:drop-shadow(0 2px 10px rgba(240,216,120,.4));
+  }
+  .subtitle{
+    font-size:1rem;color:#e8f3ec;opacity:.95;
+    position:relative;z-index:2;
+  }
+  .school-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:20px;padding:10px 22px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(240,216,120,.4);
+    border-radius:999px;font-size:.88rem;
+    backdrop-filter:blur(12px);
+    position:relative;z-index:2;
+    box-shadow:0 8px 24px rgba(0,0,0,.2);
+  }
+  /* ==================== NAV ==================== */
+  nav.tabs-wrap{
+    position:sticky;top:0;z-index:100;
+    background:rgba(251,247,238,.85);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(14,92,64,.12);
+    box-shadow:0 4px 30px rgba(14,92,64,.08);
+    transition:.4s;
+  }
+  nav.tabs-wrap.locked{
+    background:rgba(164,30,34,.08);
+    border-bottom-color:rgba(164,30,34,.3);
+  }
+  nav.tabs-wrap.locked::before{
+    content:"🔒 ناوبری در حین آزمون قفل است";
+    display:block;text-align:center;
+    background:var(--red);color:#fff;
+    font-size:.75rem;font-weight:700;
+    padding:5px 14px;
+    animation:slideDown .4s;
+  }
+  @keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+  nav.tabs{
+    display:flex;flex-wrap:wrap;gap:6px;
+    justify-content:center;
+    padding:14px 16px;
+    max-width:1050px;margin:0 auto;
+  }
+  nav.tabs button{
+    font-family:inherit;font-size:.85rem;font-weight:600;
+    padding:10px 18px;border-radius:12px;
+    border:1.5px solid transparent;
+    background:rgba(255,255,255,.6);
+    color:var(--primary-dark);
+    cursor:pointer;transition:.3s;
+    display:flex;align-items:center;gap:6px;
+    position:relative;
+  }
+  nav.tabs button:hover:not(:disabled){
+    background:#fff;
+    border-color:rgba(14,92,64,.2);
+    transform:translateY(-2px);
+    box-shadow:0 6px 20px rgba(14,92,64,.12);
+  }
+  nav.tabs button.active{
+    background:linear-gradient(135deg,var(--primary),var(--primary-light));
+    color:#fff;
+    border-color:var(--primary);
+    box-shadow:0 8px 24px rgba(14,92,64,.35);
+    transform:translateY(-2px);
+  }
+  nav.tabs button:disabled{
+    opacity:.4;cursor:not-allowed;
+    filter:grayscale(1);
+  }
+  nav.tabs button.locked-tab{
+    background:rgba(164,30,34,.08);
+    color:var(--red);
+    border-color:rgba(164,30,34,.3);
+    opacity:.6;
+  }
+  /* ==================== MAIN ==================== */
+  main{
+    max-width:1050px;margin:0 auto;
+    padding:30px 18px 60px;
+  }
+  section.panel{display:none;animation:slideUp .5s cubic-bezier(.4,0,.2,1)}
+  section.panel.active{display:block}
+  @keyframes slideUp{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .card{
+    background:var(--glass);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-radius:24px;
+    padding:32px 28px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,.8);
+    margin-bottom:22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;right:0;
+    height:4px;
+    background:linear-gradient(90deg,var(--primary),var(--gold),var(--primary-light));
+    background-size:200% 100%;
+    animation:shimmer 3s linear infinite;
+  }
+  @keyframes shimmer{
+    0%{background-position:0% 0}
+    100%{background-position:200% 0}
+  }
+  h2.section-title{
+    font-size:1.5rem;color:var(--primary-dark);
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:12px;
+    font-weight:800;letter-spacing:-.3px;
+  }
+  h2.section-title::before{
+    content:"";width:10px;height:32px;
+    background:linear-gradient(180deg,var(--gold),var(--primary));
+    border-radius:5px;
+    box-shadow:0 4px 12px rgba(201,162,39,.4);
+  }
+  p{margin-bottom:14px;color:#2a3a32;text-align:justify;font-size:.98rem;line-height:1.95}
+  .quote{
+    background:linear-gradient(135deg, rgba(240,249,244,.9), rgba(251,247,238,.9));
+    border-right:5px solid var(--gold);
+    padding:18px 22px;border-radius:14px;
+    font-style:italic;color:var(--primary-dark);
+    margin:18px 0;font-size:1rem;
+    position:relative;
+    box-shadow:0 6px 20px rgba(14,92,64,.08);
+  }
+  .quote::before{
+    content:"❝";
+    position:absolute;top:-12px;right:14px;
+    font-size:2.5rem;color:var(--gold);
+    line-height:1;font-style:normal;opacity:.6;
+  }
+  .quote small{
+    display:block;margin-top:10px;
+    color:var(--muted);font-style:normal;
+    font-size:.82rem;font-weight:600;
+  }
+  /* ==================== ACHIEVEMENTS ==================== */
+  .ach-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;margin-top:16px;
+  }
+  .ach-card{
+    background:linear-gradient(160deg,#fff,#f4faf6);
+    border-radius:18px;
+    padding:24px 18px;
+    text-align:center;
+    border:1px solid rgba(14,92,64,.1);
+    transition:.4s cubic-bezier(.4,0,.2,1);
+    position:relative;overflow:hidden;
+  }
+  .ach-card::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(201,162,39,.1),transparent);
+    opacity:0;transition:.4s;
+  }
+  .ach-card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 20px 40px rgba(14,92,64,.15);
+    border-color:var(--gold);
+  }
+  .ach-card:hover::before{opacity:1}
+  .ach-card .emoji{
+    font-size:2.8rem;display:block;margin-bottom:12px;
+    filter:drop-shadow(0 4px 8px rgba(0,0,0,.1));
+    transition:.4s;
+  }
+  .ach-card:hover .emoji{transform:scale(1.15) rotate(-5deg)}
+  .ach-card h4{
+    color:var(--primary-dark);font-size:1.05rem;
+    margin-bottom:8px;font-weight:800;
+    position:relative;
+  }
+  .ach-card p{
+    font-size:.85rem;color:var(--muted);margin:0;
+    text-align:center;position:relative;
+  }
+  /* ==================== TIMELINE ==================== */
+  .timeline{position:relative;padding:20px 0;margin-top:16px}
+  .timeline::before{
+    content:"";position:absolute;
+    right:22px;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--gold),var(--primary),var(--primary-light));
+    border-radius:2px;
+  }
+  .tl-item{
+    position:relative;
+    padding:14px 62px 14px 20px;
+    margin-bottom:14px;
+    background:linear-gradient(135deg,#fff,#f8fbf9);
+    border-radius:14px;
+    border:1px solid rgba(14,92,64,.1);
+    transition:.3s;
+  }
+  .tl-item:hover{
+    transform:translateX(-6px);
+    box-shadow:0 10px 24px rgba(14,92,64,.12);
+    border-color:var(--gold);
+  }
+  .tl-item::before{
+    content:"";position:absolute;
+    right:12px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--primary));
+    border:4px solid #fff;
+    box-shadow:0 0 0 3px rgba(201,162,39,.3);
+    z-index:2;
+  }
+  .tl-item .tl-year{
+    position:absolute;
+    right:4px;top:50%;transform:translateY(-50%) rotate(-90deg);
+    font-size:.72rem;font-weight:800;color:var(--primary);
+    white-space:nowrap;
+  }
+  .tl-item h4{
+    color:var(--primary-dark);
+    font-size:1rem;font-weight:800;
+    margin-bottom:6px;
+  }
+  .tl-item p{font-size:.88rem;color:var(--muted);margin:0;text-align:right}
+  /* ==================== VICTORY SECTION ==================== */
+  .victory-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:14px;margin-top:16px;
+  }
+  .vic-card{
+    background:linear-gradient(135deg,var(--primary),var(--primary-light));
+    color:#fff;border-radius:16px;
+    padding:20px 16px;text-align:center;
+    transition:.4s;cursor:default;
+    box-shadow:0 8px 22px rgba(14,92,64,.25);
+    position:relative;overflow:hidden;
+  }
+  .vic-card::after{
+    content:"";position:absolute;
+    top:-50%;left:-50%;width:200%;height:200%;
+    background:radial-gradient(circle, rgba(255,255,255,.2), transparent 60%);
+    opacity:0;transition:.4s;
+  }
+  .vic-card:hover{
+    transform:translateY(-6px) scale(1.03);
+    box-shadow:0 16px 40px rgba(14,92,64,.4);
+  }
+  .vic-card:hover::after{opacity:1}
+  .vic-card .icon{font-size:2.2rem;display:block;margin-bottom:8px;position:relative}
+  .vic-card h4{font-size:.95rem;font-weight:800;position:relative}
+  /* ==================== FEATURES ==================== */
+  .feat-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;margin-top:16px;
+  }
+  .feat-card{
+    background:linear-gradient(160deg,#fff,#f8fbf9);
+    border-radius:18px;padding:22px;
+    border:1px solid rgba(14,92,64,.1);
+    transition:.4s;position:relative;
+  }
+  .feat-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 40px rgba(14,92,64,.15);
+    border-color:var(--gold);
+  }
+  .feat-card .badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:48px;height:48px;border-radius:14px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-light));
+    color:#fff;font-size:1.4rem;
+    margin-bottom:14px;
+    box-shadow:0 8px 20px rgba(14,92,64,.3);
+  }
+  .feat-card h4{
+    color:var(--primary-dark);font-size:1rem;
+    font-weight:800;margin-bottom:8px;
+  }
+  .feat-card p{font-size:.85rem;color:var(--muted);margin:0;text-align:right}
+  /* ==================== 7 FIELDS ==================== */
+  .fields-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;margin-top:16px;
+  }
+  .field-card{
+    background:linear-gradient(135deg,#fff9e6,#fff);
+    border-radius:14px;padding:18px;
+    border:1.5px solid rgba(201,162,39,.3);
+    transition:.3s;text-align:center;
+  }
+  .field-card:hover{
+    background:linear-gradient(135deg,#f0f9f4,#fff);
+    border-color:var(--primary);
+    transform:translateY(-4px);
+    box-shadow:0 12px 28px rgba(14,92,64,.15);
+  }
+  .field-card .num{
+    display:inline-block;
+    width:36px;height:36px;line-height:36px;
+    background:linear-gradient(135deg,var(--gold),#b58e1c);
+    color:#2a1c00;border-radius:50%;
+    font-weight:900;font-size:.9rem;
+    margin-bottom:8px;
+  }
+  .field-card h4{
+    color:var(--primary-dark);font-size:.92rem;
+    font-weight:800;margin-bottom:4px;
+  }
+  .field-card p{font-size:.78rem;color:var(--muted);margin:0;text-align:center}
+  /* ==================== EXAM ==================== */
+  .exam-intro{text-align:center;padding:30px 20px}
+  .exam-intro .big-icon{
+    font-size:5rem;margin-bottom:16px;
+    display:inline-block;
+    animation:bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+  }
+  .exam-intro h3{
+    color:var(--primary-dark);font-size:1.5rem;
+    margin-bottom:14px;font-weight:800;
+  }
+  .exam-intro p{
+    max-width:600px;margin:0 auto 24px;
+    text-align:center;color:var(--muted);
+    font-size:.95rem;
+  }
+  .name-input{
+    font-family:inherit;font-size:1rem;
+    padding:15px 22px;border-radius:16px;
+    border:2px solid rgba(14,92,64,.2);
+    background:#fbfdfb;color:var(--text);
+    width:100%;max-width:400px;
+    text-align:center;margin-bottom:20px;
+    transition:.3s;font-weight:600;
+  }
+  .name-input:focus{
+    outline:none;border-color:var(--primary);
+    background:#fff;
+    box-shadow:0 0 0 5px rgba(14,92,64,.1);
+  }
+  .exam-meta{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:12px;max-width:680px;margin:24px auto;
+  }
+  .exam-meta .meta-item{
+    background:linear-gradient(135deg,#f0f9f4,#fff);
+    padding:16px 12px;border-radius:14px;
+    border:1px solid rgba(14,92,64,.12);
+    transition:.3s;
+  }
+  .exam-meta .meta-item:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(14,92,64,.12);
+  }
+  .meta-item .num{
+    font-size:1.6rem;font-weight:900;
+    color:var(--primary);display:block;
+    line-height:1.2;
+  }
+  .meta-item .lbl{font-size:.78rem;color:var(--muted);font-weight:600}
+  .btn{
+    font-family:inherit;font-weight:700;font-size:.95rem;
+    padding:14px 34px;border-radius:16px;
+    border:none;
+    background:linear-gradient(135deg,var(--primary),var(--primary-light));
+    color:#fff;cursor:pointer;
+    transition:.3s;
+    box-shadow:0 10px 28px rgba(14,92,64,.3);
+    display:inline-flex;align-items:center;gap:8px;
+    justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .btn::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(135deg,transparent,rgba(255,255,255,.2));
+    opacity:0;transition:.3s;
+  }
+  .btn:hover:not(:disabled){
+    transform:translateY(-3px);
+    box-shadow:0 16px 36px rgba(14,92,64,.4);
+  }
+  .btn:hover:not(:disabled)::before{opacity:1}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  .btn.gold{
+    background:linear-gradient(135deg,#b58e1c,var(--gold));
+    color:#2a1c00;
+    box-shadow:0 10px 28px rgba(201,162,39,.4);
+  }
+  .btn.red{
+    background:linear-gradient(135deg,#8a171b,var(--red));
+    color:#fff;box-shadow:0 10px 28px rgba(164,30,34,.4);
+  }
+  .btn.ghost{
+    background:#fff;color:var(--primary);
+    border:2px solid var(--primary);
+    box-shadow:none;
+  }
+  .btn.ghost:hover:not(:disabled){
+    background:var(--primary);color:#fff;
+  }
+  .btn.small{padding:10px 20px;font-size:.85rem}
+  .exam-header{
+    display:flex;justify-content:space-between;
+    align-items:center;flex-wrap:wrap;gap:12px;
+    padding:16px 20px;
+    background:linear-gradient(135deg,#f0f9f4,#fbf7ee);
+    border-radius:16px;margin-bottom:20px;
+    border:1px solid rgba(14,92,64,.12);
+  }
+  .exam-header .info{
+    font-size:.9rem;color:var(--primary-dark);
+    display:flex;align-items:center;gap:6px;
+  }
+  .exam-header .info strong{color:var(--primary);font-weight:800}
+  .exam-header .info.timer strong{
+    font-size:1.15rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .progress-bar{
+    height:10px;background:rgba(14,92,64,.12);
+    border-radius:5px;overflow:hidden;margin-bottom:22px;
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.06);
+  }
+  .progress-bar .fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--primary-light),var(--gold),var(--primary));
+    background-size:200% 100%;
+    width:0%;transition:.5s cubic-bezier(.4,0,.2,1);
+    animation:shimmer 3s linear infinite;
+    box-shadow:0 0 12px rgba(201,162,39,.5);
+  }
+  .q-block{
+    background:#fff;border-radius:18px;
+    padding:24px;border:1px solid rgba(14,92,64,.12);
+    margin-bottom:18px;
+    box-shadow:0 6px 20px rgba(14,92,64,.06);
+    transition:.3s;
+    animation:fadeIn .4s ease forwards;
+  }
+  @keyframes fadeIn{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .q-block .q-num{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--primary),var(--primary-light));
+    color:#fff;font-size:.78rem;font-weight:800;
+    padding:4px 14px;border-radius:999px;
+    margin-bottom:12px;
+    box-shadow:0 4px 12px rgba(14,92,64,.25);
+  }
+  .q-block .q-text{
+    font-size:1.02rem;font-weight:700;
+    color:var(--primary-dark);
+    margin-bottom:16px;line-height:1.7;
+  }
+  .q-block .options{display:grid;gap:10px}
+  .q-block .opt{
+    display:flex;align-items:center;gap:12px;
+    padding:13px 16px;border-radius:12px;
+    border:1.5px solid rgba(14,92,64,.18);
+    background:#fbfdfb;color:var(--text);
+    cursor:pointer;transition:.25s;
+    font-size:.92rem;font-family:inherit;
+    text-align:right;width:100%;
+    font-weight:500;
+  }
+  .q-block .opt:hover{
+    background:#f0f9f4;
+    border-color:var(--primary-light);
+    transform:translateX(-4px);
+    box-shadow:0 4px 12px rgba(14,92,64,.1);
+  }
+  .q-block .opt .bullet{
+    width:24px;height:24px;border-radius:50%;
+    border:2px solid rgba(14,92,64,.35);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.75rem;font-weight:800;
+    color:transparent;flex-shrink:0;
+    transition:.25s;background:#fff;
+  }
+  .q-block .opt.selected{
+    background:linear-gradient(135deg,#e6f5ee,#f0f9f4);
+    border-color:var(--primary);
+    font-weight:700;
+    box-shadow:0 4px 14px rgba(14,92,64,.15);
+  }
+  .q-block .opt.selected .bullet{
+    background:var(--primary);
+    border-color:var(--primary);
+    color:#fff;
+    transform:scale(1.1);
+  }
+  .q-block .opt.selected .bullet::after{content:"✓"}
+  .submit-area{
+    text-align:center;margin-top:28px;
+    padding:24px;
+    background:linear-gradient(135deg,#f0f9f4,#fbf7ee);
+    border-radius:18px;
+    border:2px dashed var(--gold);
+  }
+  .submit-area p{
+    margin-bottom:16px;color:var(--primary-dark);
+    font-weight:700;font-size:.95rem;
+  }
+  /* ==================== REPORT ==================== */
+  .report{
+    background:#fff;border-radius:24px;
+    border:3px solid var(--gold);padding:0;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(14,92,64,.2);
+  }
+  .report-header{
+    background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+    color:#fff;padding:28px 24px;
+    text-align:center;position:relative;
+    border-bottom:4px solid var(--gold);
+    overflow:hidden;
+  }
+  .report-header::before{
+    content:"";position:absolute;
+    top:-50%;right:-50%;width:200%;height:200%;
+    background:radial-gradient(circle, rgba(240,216,120,.15), transparent 50%);
+    animation:rotate 20s linear infinite;
+  }
+  @keyframes rotate{to{transform:rotate(360deg)}}
+  .report-header .bismillah{
+    font-size:.9rem;color:var(--gold-light);
+    margin-bottom:10px;position:relative;
+  }
+  .report-header h2{
+    font-size:1.5rem;font-weight:900;
+    margin-bottom:8px;position:relative;
+  }
+  .report-header .sub{
+    font-size:.85rem;opacity:.92;position:relative;
+  }
+  .report-body{padding:28px 24px}
+  .report-student{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:12px;margin-bottom:22px;
+    padding-bottom:22px;
+    border-bottom:2px dashed rgba(14,92,64,.15);
+  }
+  .report-student .field{
+    background:linear-gradient(135deg,#fbfdfb,#fff);
+    padding:12px 14px;border-radius:12px;
+    border:1px solid rgba(14,92,64,.1);
+  }
+  .report-student .field .lbl{
+    font-size:.75rem;color:var(--muted);
+    display:block;margin-bottom:5px;font-weight:600;
+  }
+  .report-student .field .val{
+    font-size:.95rem;font-weight:800;
+    color:var(--primary-dark);
+  }
+  .score-summary{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:12px;margin-bottom:24px;
+  }
+  .score-box{
+    text-align:center;padding:20px 12px;
+    border-radius:16px;border:2px solid;
+    transition:.3s;
+  }
+  .score-box:hover{transform:translateY(-3px)}
+  .score-box.correct{
+    background:linear-gradient(135deg,#f0f9f4,#e6f5ee);
+    border-color:#a9d6c0;
+  }
+  .score-box.wrong{
+    background:linear-gradient(135deg,#fdf3f3,#fbdcdd);
+    border-color:#e5b3b5;
+  }
+  .score-box.percent{
+    background:linear-gradient(135deg,#fff9e6,#fdf3d0);
+    border-color:var(--gold);
+  }
+  .score-box .big{
+    font-size:2.2rem;font-weight:900;
+    display:block;line-height:1.1;
+    margin-bottom:4px;
+  }
+  .score-box.correct .big{color:var(--primary)}
+  .score-box.wrong .big{color:var(--red)}
+  .score-box.percent .big{color:#b58e1c}
+  .score-box .lbl{font-size:.82rem;color:var(--muted);font-weight:600}
+  .verdict{
+    text-align:center;padding:24px;
+    border-radius:18px;margin-bottom:24px;
+    font-weight:800;font-size:1.15rem;
+  }
+  .verdict.pass{
+    background:linear-gradient(135deg,#d6f0e0,#f0f9f4);
+    color:var(--primary-dark);
+    border:2px solid var(--primary);
+  }
+  .verdict.fail{
+    background:linear-gradient(135deg,#fbdcdd,#fdf3f3);
+    color:var(--red);
+    border:2px solid var(--red);
+  }
+  .verdict .emoji{
+    font-size:2.5rem;display:block;
+    margin-bottom:8px;
+    animation:bounce 2s ease-in-out infinite;
+  }
+  .verdict .grade{
+    font-size:.88rem;font-weight:600;
+    opacity:.85;display:block;margin-top:8px;
+  }
+  .review-title{
+    font-size:1.05rem;color:var(--primary-dark);
+    font-weight:800;margin-bottom:16px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .review-title::before{
+    content:"";width:6px;height:22px;
+    background:var(--gold);border-radius:3px;
+  }
+  .review-list{display:grid;gap:12px}
+  .review-item{
+    padding:16px 18px;border-radius:14px;
+    border-right:5px solid;
+    background:#fbfdfb;font-size:.9rem;
+    transition:.3s;
+  }
+  .review-item:hover{transform:translateX(-4px)}
+  .review-item.correct{
+    border-color:var(--primary);
+    background:linear-gradient(135deg,#f0f9f4,#fbfdfb);
+  }
+  .review-item.wrong{
+    border-color:var(--red);
+    background:linear-gradient(135deg,#fdf3f3,#fbfdfb);
+  }
+  .review-item .rq{
+    font-weight:700;color:var(--primary-dark);
+    margin-bottom:10px;line-height:1.6;
+  }
+  .review-item .ra{
+    display:block;margin-top:6px;
+    font-size:.86rem;line-height:1.6;
+  }
+  .review-item .ra .tag{
+    font-weight:800;margin-left:6px;
+  }
+  .review-item.correct .ra.correct-ans .tag{color:var(--primary)}
+  .review-item.wrong .ra.correct-ans .tag{color:var(--primary)}
+  .review-item.wrong .ra.user-ans .tag{color:var(--red)}
+  .report-actions{
+    display:flex;gap:12px;justify-content:center;
+    flex-wrap:wrap;margin-top:28px;
+    padding-top:24px;
+    border-top:2px dashed rgba(14,92,64,.15);
+  }
+  /* ==================== SHARE PANEL ==================== */
+  .share-panel{
+    margin-top:24px;padding:22px;border-radius:20px;
+    background:linear-gradient(135deg,#fff9e6,#f0f9f4);
+    border:2px dashed var(--gold);
+  }
+  .share-panel h4{
+    color:var(--primary-dark);font-size:1rem;
+    margin-bottom:16px;text-align:center;font-weight:800;
+  }
+  .share-btns{
+    display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+  }
+  .share-btns a, .share-btns button{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 20px;border-radius:12px;
+    font-size:.85rem;font-weight:700;
+    text-decoration:none;cursor:pointer;border:none;
+    font-family:inherit;transition:.3s;
+    color:#fff;
+  }
+  .share-btns a:hover, .share-btns button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px rgba(0,0,0,.2);
+    filter:brightness(1.1);
+  }
+  .sh-telegram{background:linear-gradient(135deg,#0088cc,#006aa0)}
+  .sh-whatsapp{background:linear-gradient(135deg,#25d366,#1eb257)}
+  .sh-eitaa{background:linear-gradient(135deg,#ef7f1a,#d66b0e)}
+  .sh-bale{background:linear-gradient(135deg,#00a693,#008578)}
+  .sh-igap{background:linear-gradient(135deg,#a81e5e,#8a164d)}
+  .sh-native{background:linear-gradient(135deg,var(--primary),var(--primary-light))}
+  .sh-copy{
+    background:linear-gradient(135deg,#fff,#f4faf6);
+    color:var(--primary)!important;
+    border:2px solid var(--primary)!important;
+  }
+  .img-preview{
+    margin-top:18px;padding:16px;border-radius:14px;
+    background:#fbfdfb;border:1px solid rgba(14,92,64,.15);
+    text-align:center;
+  }
+  .img-preview img{
+    max-width:100%;border-radius:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    border:2px solid rgba(14,92,64,.1);
+  }
+  .img-preview .note{
+    font-size:.78rem;color:var(--muted);
+    margin-top:12px;font-weight:500;
+  }
+  /* ==================== LOADING ==================== */
+  .loading-overlay{
+    position:fixed;inset:0;
+    background:rgba(8,64,44,.85);
+    backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;
+    z-index:10000;color:#fff;
+  }
+  .loading-overlay.show{display:flex}
+  .loading-box{
+    background:#fff;color:var(--primary-dark);
+    padding:36px 48px;border-radius:24px;
+    text-align:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+    animation:popIn .4s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes popIn{
+    from{transform:scale(.8);opacity:0}
+    to{transform:scale(1);opacity:1}
+  }
+  .spinner{
+    width:56px;height:56px;
+    border:5px solid rgba(14,92,64,.15);
+    border-top-color:var(--primary);
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:0 auto 18px;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .toast{
+    position:fixed;bottom:30px;right:30px;
+    background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+    color:#fff;padding:16px 24px;border-radius:14px;
+    font-size:.9rem;font-weight:700;
+    box-shadow:0 16px 40px rgba(0,0,0,.3);
+    z-index:9999;
+    opacity:0;transform:translateY(20px);
+    transition:.4s cubic-bezier(.4,0,.2,1);
+    pointer-events:none;
+    border-right:4px solid var(--gold);
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+  footer{
+    text-align:center;padding:28px 16px;
+    color:var(--muted);font-size:.82rem;
+    border-top:1px solid rgba(14,92,64,.1);
+    background:rgba(255,255,255,.5);
+    line-height:1.8;
+  }
+  footer strong{color:var(--primary-dark)}
+  ::selection{background:var(--gold-light);color:var(--primary-dark)}
+  /* ==================== RESPONSIVE ==================== */
+  @media(max-width:640px){
+    header.hero h1{font-size:1.7rem}
+    .subtitle{font-size:.88rem}
+    .school-badge{font-size:.78rem;padding:8px 16px}
+    nav.tabs button{font-size:.78rem;padding:8px 12px}
+    .card{padding:22px 18px;border-radius:18px}
+    h2.section-title{font-size:1.2rem}
+    .q-block{padding:18px}
+    .report-header h2{font-size:1.2rem}
+    .score-box .big{font-size:1.7rem}
+    .tl-item .tl-year{display:none}
+    .tl-item{padding:12px 52px 12px 14px}
+  }
+  @media print{
+    body{background:#fff}
+    body *{visibility:hidden}
+    #reportCard, #reportCard *{visibility:visible}
+    #reportCard{position:absolute;top:0;right:0;left:0;width:100%;box-shadow:none;border-radius:0;padding:0;border-width:2px}
+    .report-actions, .share-panel, nav.tabs-wrap, header.hero, footer, main > section:not(#s6){display:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+  <div class="bismillah" style="font-size:.9rem;color:#fff;opacity:.85">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ آلِ مُحَمَّدٍ</div>
+  <div class="header-tag">📚 فصل دوم ـ فرهنگ دفاع</div>
+  <h1>درس سوم: <span>انقلاب اسلامی</span></h1>
+  <div class="subtitle">آمادگی دفاعی پایهٔ دهم | دورة دوم متوسطه</div>
+  <div class="school-badge">🏫 دبیرستان امام خمینی (ره) سوزا ـ پایهٔ دهم ادبیات و علوم انسانی</div>
+</header>
+
+<nav class="tabs-wrap" id="tabsWrap">
+  <div class="tabs" id="tabs">
+    <button data-target="s1" class="active" onclick="switchTab(0)">🌅 انقلاب اسلامی</button>
+    <button data-target="s2" onclick="switchTab(1)">🎯 ضرورت دفاع</button>
+    <button data-target="s3" onclick="switchTab(2)">🏆 دستاوردها</button>
+    <button data-target="s4" onclick="switchTab(3)">🚀 گام دوم</button>
+    <button data-target="s5" onclick="switchTab(4)">🌱 ۷ حوزهٔ جهاد</button>
+    <button data-target="s6" onclick="switchTab(5)">📝 آزمون</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ SECTION 1 ============ -->
+  <section class="panel active" id="s1">
+    <div class="card">
+      <h2 class="section-title">انقلاب اسلامی؛ پدیده‌ای نوظهور در قرن حاضر</h2>
+      <p>انقلاب اسلامی ایران پدیده‌ای نوظهور در قرن حاضر است که به رهبری <strong>امام خمینی (ره)</strong> تحولی شگرف در ایران، منطقه و جهان پدید آورد.</p>
+      <div class="quote">
+        «به جمهوری اسلامی، که نمرهٔ خون پدرانتان است تا پای جان وفادار بمانید و با آمادگی خود و صدور انقلاب و ابلاغ پیام خون شهیدان، زمینه را برای قیام منجی عالم و خانم الاولیاء و الاولیاء حضرت بقیه‌الله روحی فداه فراهم سازید.»
+        <small>حضرت امام خمینی (ره) ـ اردیبهشت ۱۳۶۵</small>
+      </div>
+      <p>انقلاب اسلامی با ارائهٔ <strong>الگوی عملی و نظری</strong> از جمهوری اسلامی و ترغیب مسلمانان به همگرایی و وحدت اسلامی، توانست هویت سیاسی و دینی جدیدی بر اساس ارزش‌های دینی به مسلمانان ببخشد.</p>
+      <p>همچنین با زنده نگه داشتن حضور مردم در عرصه‌های مختلف انقلاب، زمینهٔ <strong>مشارکت و حق تعیین سرنوشت</strong> مردم را فراهم کرد.</p>
+      <div class="quote">
+        «انقلاب اسلامی، اسلام ناب محمدی را به عنوان دینی جامع و متناسب با شرایط روز و دارای ایدئولوژی سیاسی عرضه کرد.»
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 ============ -->
+  <section class="panel" id="s2">
+    <div class="card">
+      <h2 class="section-title">ضرورت دفاع از انقلاب اسلامی</h2>
+      <p>چرا باید از انقلاب اسلامی دفاع کنیم؟ انقلاب اسلامی دستاوردهای بزرگی برای ملت ایران به همراه داشت که حفظ آن‌ها ضروری است:</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <h4>🇮🇷 استقلال در تصمیم‌گیری</h4>
+          <p>حفظ تمامیت ارضی کشور و رساندن ایران به عزت و کرامت لایق خود در میان ملت‌های عالم</p>
+        </div>
+        <div class="tl-item">
+          <h4>🌍 ارتقای جایگاه ایران در جهان</h4>
+          <p>صدور شعارهای انقلاب و الهام‌بخشی به حق‌طلبان عالم</p>
+        </div>
+        <div class="tl-item">
+          <h4>🕊️ گسترش آزادی‌های عمومی</h4>
+          <p>تشویق جوانان به آزاداندیشی و طرح آزاد مباحث</p>
+        </div>
+        <div class="tl-item">
+          <h4>📈 پیشرفت در معنویات</h4>
+          <p>امکان سیر تکاملی در فضای انقلاب و گسترش برخورداری‌های عمومی</p>
+        </div>
+        <div class="tl-item">
+          <h4>⚖️ گسترش عدالت اجتماعی</h4>
+          <p>اهتمام به مبارزه با فساد و برخورد با عوامل فساد</p>
+        </div>
+        <div class="tl-item">
+          <h4>🔬 رشد علمی و صنعتی</h4>
+          <p>توان ایستادگی در برابر زورگویان و سلطه‌طلبان جهانی</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 ============ -->
+  <section class="panel" id="s3">
+    <div class="card">
+      <h2 class="section-title">دستاوردهای انقلاب اسلامی</h2>
+      <p>انقلاب اسلامی تاکنون دستاوردهای چشمگیری در حوزه‌های مختلف داشته است. روی هر کارت کلیک کنید تا توضیحات آن را ببینید.</p>
+      <div class="victory-grid">
+        <div class="vic-card">
+          <span class="icon">🏛️</span>
+          <h4>استقلال سیاسی</h4>
+        </div>
+        <div class="vic-card">
+          <span class="icon">🛡️</span>
+          <h4>حفظ تمامیت ارضی</h4>
+        </div>
+        <div class="vic-card">
+          <span class="icon">📚</span>
+          <h4>گسترش آموزش</h4>
+        </div>
+        <div class="vic-card">
+          <span class="icon">🏥</span>
+          <h4>پیشرفت پزشکی</h4>
+        </div>
+        <div class="vic-card">
+          <span class="icon">🔬</span>
+          <h4>پیشرفت علمی</h4>
+        </div>
+        <div class="vic-card">
+          <span class="icon">⚖️</span>
+          <h4>عدالت اجتماعی</h4>
+        </div>
+        <div class="vic-card">
+          <span class="icon">🌟</span>
+          <h4>معنویت و اخلاق</h4>
+        </div>
+        <div class="vic-card">
+          <span class="icon">💪</span>
+          <h4>اقتدار دفاعی</h4>
+        </div>
+      </div>
+      <div class="quote" style="margin-top:24px">
+        «انقلاب اسلامی ایران بر پایهٔ شعار عدالت شکل گرفته و همواره در پی مقابله با ظلم و ستم بوده است.»
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4 ============ -->
+  <section class="panel" id="s4">
+    <div class="card">
+      <h2 class="section-title">گام دوم انقلاب اسلامی</h2>
+      <p>در ۲۲ بهمن ۱۳۹۷، انقلاب کبیر اسلامی ایران اولین گام یعنی چهلمین سالگرد پیروزی خود را پشت سر گذاشت. رهبر حکیم انقلاب اسلامی با صدور <strong>«بیانیهٔ گام دوم انقلاب»</strong> برای ادامهٔ این راه روشن، به تبیین دستاوردهای شگرف چهار دههٔ گذشته پرداخت و توصیه‌هایی اساسی به منظور <strong>«جهاد بزرگ برای ساختن ایران اسلامی بزرگ»</strong> ارائه فرمود.</p>
+      <div class="quote">
+        بیانیهٔ گام دوم انقلاب؛ ریل‌گذاری ولایت برای اقدامات نسل جوان است. جوانان عزیز باید باور کنند که لازم است خودشان بار مسئولیت را بر دوش بگیرند.
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="badge">🔬</div>
+          <h4>علم و پژوهش</h4>
+          <p>رسیدن به قلهٔ پیشرفت و پیشتازی در جهان امروز جز با رسیدن به حد بالای علمی و پژوهشی ممکن نیست.</p>
+        </div>
+        <div class="feat-card">
+          <div class="badge">🕌</div>
+          <h4>معنویت و اخلاق</h4>
+          <p>تربیت اخلاقی و معنوی خود، خانواده و جامعه برای تحقق تمدن نوین اسلامی.</p>
+        </div>
+        <div class="feat-card">
+          <div class="badge">💰</div>
+          <h4>اقتصاد</h4>
+          <p>اجرایی‌سازی اقتصاد مقاومتی با حداکثری نمودن توان تولید داخلی و مصرف کالای ملی.</p>
+        </div>
+        <div class="feat-card">
+          <div class="badge">⚖️</div>
+          <h4>عدالت و مبارزه با فساد</h4>
+          <p>جنگ با همهٔ مظاهر ظلم و فساد و تبعیض، چه آشکار و چه پنهان.</p>
+        </div>
+        <div class="feat-card">
+          <div class="badge">🕊️</div>
+          <h4>استقلال و آزادی</h4>
+          <p>مقابله با وابستگی و حفظ استقلال رأی و اندیشه در مجامع بین‌المللی.</p>
+        </div>
+        <div class="feat-card">
+          <div class="badge">🌍</div>
+          <h4>عزت ملی و روابط خارجی</h4>
+          <p>مرزبندی با دشمن و تشخیص دوست از دشمن در میدان بین‌المللی.</p>
+        </div>
+        <div class="feat-card">
+          <div class="badge">🌱</div>
+          <h4>سبک زندگی</h4>
+          <p>دفاع همه‌جانبه از سبک زندگی اسلامی ـ ایرانی در برابر تهاجم فرهنگی دشمن.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5 ============ -->
+  <section class="panel" id="s5">
+    <div class="card">
+      <h2 class="section-title">هفت حوزهٔ نقش‌آفرینی در گام دوم انقلاب</h2>
+      <p>بیانیهٔ گام دوم انقلاب، هفت حوزهٔ کلیدی برای جهاد ملت ایران تعیین کرده است. هر یک از ما به سهم خود می‌توانیم در این حوزه‌ها نقش‌آفرین باشیم:</p>
+      <div class="fields-grid">
+        <div class="field-card">
+          <span class="num">۱</span>
+          <h4>علم و پژوهش</h4>
+          <p>تلاش برای پیشرفت علمی</p>
+        </div>
+        <div class="field-card">
+          <span class="num">۲</span>
+          <h4>معنویت و اخلاق</h4>
+          <p>تربیت نفس و جامعه</p>
+        </div>
+        <div class="field-card">
+          <span class="num">۳</span>
+          <h4>اقتصاد</h4>
+          <p>اقتصاد مقاومتی و تولید ملی</p>
+        </div>
+        <div class="field-card">
+          <span class="num">۴</span>
+          <h4>عدالت و مبارزه با فساد</h4>
+          <p>ایستادگی در برابر ظلم</p>
+        </div>
+        <div class="field-card">
+          <span class="num">۵</span>
+          <h4>استقلال و آزادی</h4>
+          <p>حفظ عزت و آزادگی</p>
+        </div>
+        <div class="field-card">
+          <span class="num">۶</span>
+          <h4>عزت ملی و روابط خارجی</h4>
+          <p>مرزبندی با دشمن</p>
+        </div>
+        <div class="field-card">
+          <span class="num">۷</span>
+          <h4>سبک زندگی</h4>
+          <p>دفاع از سبک زندگی اسلامی</p>
+        </div>
+      </div>
+      <div class="quote" style="margin-top:24px">
+        «در گام دوم انقلاب اسلامی، تبدیل شدن ایران به یک کشور پیشتاز در جهان امری ضروری است. ایران اسلامی باید به الگویی موفق در همهٔ زمینه‌ها با حفظ استقلال، عزت و آزادی بدل شود.»
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 6 : EXAM ============ -->
+  <section class="panel" id="s6">
+    <div class="card">
+      <h2 class="section-title">آزمون تعاملی درس سوم</h2>
+
+      <div id="examIntro" class="exam-intro">
+        <div class="big-icon">📝</div>
+        <h3>آمادهٔ شروع آزمون هستید؟</h3>
+        <p>
+          در این آزمون <strong>۱۰ سؤال تصادفی</strong> از میان بانک سؤالات درس سوم به شما نمایش داده می‌شود.
+          هم ترتیب سؤالات و هم ترتیب گزینه‌ها برای هر دانش‌آموز به‌صورت تصادفی تغییر می‌کند.
+          <br><strong style="color:#a41e22">⚠️ توجه: پس از شروع آزمون، ناوبری بخش‌ها قفل می‌شود.</strong>
+        </p>
+        <input type="text" id="studentName" class="name-input" placeholder="نام و نام خانوادگی خود را وارد کنید" maxlength="50">
+        <div class="exam-meta">
+          <div class="meta-item"><span class="num">۱۰</span><span class="lbl">سؤال تصادفی</span></div>
+          <div class="meta-item"><span class="num">۱۰</span><span class="lbl">دقیقه زمان</span></div>
+          <div class="meta-item"><span class="num">۲۰</span><span class="lbl">امتیاز کل</span></div>
+          <div class="meta-item"><span class="num">۱۰</span><span class="lbl">نمرهٔ قبولی</span></div>
+        </div>
+        <button class="btn gold" onclick="startExam()">🚀 ورود به آزمون</button>
+      </div>
+
+      <div id="examRunning" style="display:none">
+        <div class="exam-header">
+          <div class="info">👤 <strong id="displayName">-</strong></div>
+          <div class="info timer">⏱️ <strong id="timerDisplay">۱۰:۰۰</strong></div>
+          <div class="info">✍️ <strong id="answeredCount">۰</strong> از <strong>۱۰</strong></div>
+        </div>
+        <div class="progress-bar"><div class="fill" id="examProgress"></div></div>
+        <div id="questionsContainer"></div>
+        <div class="submit-area">
+          <p>پس از پاسخ به همهٔ سؤالات، دکمهٔ زیر را بزنید.</p>
+          <button class="btn" onclick="submitExam()">📊 پایان آزمون و مشاهدهٔ کارنامه</button>
+        </div>
+      </div>
+
+      <div id="examReport" style="display:none">
+        <div class="report" id="reportCard">
+          <div class="report-header">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <h2>کارنامهٔ آزمون آمادگی دفاعی</h2>
+            <div class="sub">درس سوم: انقلاب اسلامی | پایهٔ دهم ادبیات و علوم انسانی</div>
+            <div class="sub" style="margin-top:6px;color:var(--gold-light)">دبیرستان امام خمینی (ره) سوزا</div>
+          </div>
+          <div class="report-body">
+            <div class="report-student" id="reportStudent"></div>
+            <div class="score-summary" id="scoreSummary"></div>
+            <div class="verdict" id="verdict"></div>
+            <div class="review-title">بازبینی پاسخ‌ها</div>
+            <div class="review-list" id="reviewList"></div>
+          </div>
+        </div>
+
+        <div class="share-panel" id="sharePanel" style="display:none">
+          <h4>📸 کارنامهٔ تصویری آماده شد! پیام‌رسان خود را انتخاب کنید:</h4>
+          <div class="share-btns">
+            <button class="sh-native" onclick="shareNative()">📤 اشتراک‌گذاری سیستمی</button>
+            <a class="sh-eitaa" href="#" onclick="shareTo('eitaa');return false;">🟠 ایتا</a>
+            <a class="sh-bale" href="#" onclick="shareTo('bale');return false;">🟢 بله</a>
+            <a class="sh-telegram" href="#" onclick="shareTo('telegram');return false;">🔵 تلگرام</a>
+            <a class="sh-whatsapp" href="#" onclick="shareTo('whatsapp');return false;">🟢 واتس‌اپ</a>
+            <a class="sh-igap" href="#" onclick="shareTo('igap');return false;">🟣 آی‌گپ</a>
+            <button class="sh-copy" onclick="downloadImage()">📥 دانلود تصویر</button>
+          </div>
+          <div class="img-preview" id="imgPreview" style="display:none">
+            <img id="reportImg" alt="کارنامه">
+            <div class="note">💡 برای ارسال، ابتدا تصویر را دانلود و سپس در پیام‌رسان موردنظر ارسال کنید.</div>
+          </div>
+        </div>
+
+        <div class="report-actions" id="reportActions">
+          <button class="btn ghost" onclick="window.print()">🖨️ چاپ کارنامه</button>
+          <button class="btn gold" onclick="generateReportImage()">📸 ساخت تصویر کارنامه</button>
+          <button class="btn red" onclick="restartExam()">🔄 آزمون جدید</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ساخته‌شده برای درس <strong>آمادگی دفاعی پایهٔ دهم</strong> ـ دبیرستان <strong>امام خمینی (ره) سوزا</strong><br>
+  «گروه درسی آمادگی دفاعی» | درس سوم: انقلاب اسلامی
+</footer>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div style="font-weight:700">در حال ساخت تصویر کارنامه...</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================== HELPERS ==================== */
+function toFa(n){ return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+function shuffle(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, s => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[s]));
+}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ==================== TABS + LOCK ==================== */
+const tabs = document.querySelectorAll('#tabs button');
+const panels = document.querySelectorAll('.panel');
+let examLocked = false;
+let currentTab = 0;
+
+function switchTab(idx){
+  if(examLocked){
+    showToast('🔒 در حین آزمون امکان تغییر بخش وجود ندارد');
+    return;
+  }
+  currentTab = idx;
+  tabs.forEach((b, i) => b.classList.toggle('active', i === idx));
+  panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function setExamLock(lock){
+  examLocked = lock;
+  document.getElementById('tabsWrap').classList.toggle('locked', lock);
+  tabs.forEach((b, i) => {
+    if(i === 5) return; /* دکمهٔ آزمون همیشه فعال است */
+    b.disabled = lock;
+    b.classList.toggle('locked-tab', lock);
+  });
+}
+
+/* ==================== QUESTION BANK ==================== */
+const questionBank = [
+  { q:"انقلاب اسلامی ایران به رهبری چه کسی شکل گرفت؟",
+    options:["امام خمینی (ره)","شهید مطهری","آیت‌الله طالقانی","امام خامنه‌ای"],
+    correct:0 },
+  { q:"انقلاب اسلامی ایران چگونه پدیده‌ای معرفی شده است؟",
+    options:["پدیده‌ای نوظهور در قرن حاضر","پدیده‌ای تکراری","پدیده‌ای غربی","پدیده‌ای باستانی"],
+    correct:0 },
+  { q:"انقلاب اسلامی چه نوع اسلامی را به عنوان دینی جامع عرضه کرد؟",
+    options:["اسلام ناب محمدی","اسلام سکولار","اسلام آمریکایی","اسلام تکفیری"],
+    correct:0 },
+  { q:"یکی از دستاوردهای مهم انقلاب اسلامی چه بود؟",
+    options:["وابستگی به بیگانگان","استقلال در تصمیم‌گیری","کاهش معنویت","انزوا در جهان"],
+    correct:1 },
+  { q:"بیانیهٔ گام دوم انقلاب در چه تاریخی صادر شد؟",
+    options:["۲۲ بهمن ۱۳۹۷","۲۲ بهمن ۱۳۸۷","۱۲ بهمن ۱۳۹۷","۲۲ اسفند ۱۳۹۷"],
+    correct:0 },
+  { q:"بیانیهٔ گام دوم انقلاب توسط چه کسی صادر شد؟",
+    options:["امام خمینی (ره)","حضرت آیت‌الله خامنه‌ای","آیت‌الله هاشمی رفسنجانی","آیت‌الله خاتمی"],
+    correct:1 },
+  { q:"چند حوزهٔ نقش‌آفرینی در بیانیهٔ گام دوم تعیین شده است؟",
+    options:["۵ حوزه","۶ حوزه","۷ حوزه","۸ حوزه"],
+    correct:2 },
+  { q:"کدام گزینه از حوزه‌های نقش‌آفرینی گام دوم نیست؟",
+    options:["علم و پژوهش","اقتصاد","سفر و گردشگری","عدالت و مبارزه با فساد"],
+    correct:2 },
+  { q:"یکی از مهم‌ترین دستاوردهای انقلاب اسلامی در عرصهٔ بین‌الملل چیست؟",
+    options:["انزوا","وابستگی","ارتقای جایگاه ایران در جهان","قطع روابط با همه"],
+    correct:2 },
+  { q:"گام دوم انقلاب چه هدفی را دنبال می‌کند؟",
+    options:["حفظ وضع موجود","جهاد بزرگ برای ساختن ایران اسلامی بزرگ","وابستگی به غرب","کاهش جمعیت"],
+    correct:1 },
+  { q:"از دیدگاه مقام معظم رهبری، جوانان در گام دوم چه نقشی دارند؟",
+    options:["تماشاچی","بار مسئولیت را بر دوش بگیرند","منتظر بمانند","به گذشته بازگردند"],
+    correct:1 },
+  { q:"انقلاب اسلامی چه زمینه‌ای را برای مردم فراهم کرد؟",
+    options:["مشارکت و حق تعیین سرنوشت","وابستگی بیشتر","انزوای بین‌المللی","کاهش آزادی"],
+    correct:0 },
+  { q:"مفهوم «اقتصاد مقاومتی» در بیانیهٔ گام دوم بر چه چیزی تأکید دارد؟",
+    options:["واردات بیشتر","حداکثری نمودن توان تولید داخلی","افزایش مصرف‌گرایی","وابستگی به نفت"],
+    correct:1 },
+  { q:"کدام گزینه از دستاوردهای انقلاب اسلامی نیست؟",
+    options:["گسترش عدالت اجتماعی","رشد علمی و صنعتی","وابستگی سیاسی به آمریکا","حفظ تمامیت ارضی"],
+    correct:2 },
+  { q:"انقلاب اسلامی چه الگویی به مسلمانان ارائه کرد؟",
+    options:["الگوی عملی و نظری از جمهوری اسلامی","الگوی سکولاریسم","الگوی کمونیسم","الگوی لیبرالیسم"],
+    correct:0 },
+  { q:"در بیانیهٔ گام دوم، «سبک زندگی» به چه معناست؟",
+    options:["تقلید از غرب","دفاع از سبک زندگی اسلامی ـ ایرانی","کنار گذاشتن دین","مصرف‌گرایی"],
+    correct:1 }
+];
+
+const QUESTIONS_PER_EXAM = 10;
+const EXAM_TIME_SECONDS = 10 * 60;
+
+/* ==================== EXAM STATE ==================== */
+let examQuestions = [];
+let userAnswers = [];
+let currentStudentName = '';
+let timerInterval = null;
+let timeLeft = EXAM_TIME_SECONDS;
+let examStartTime = null;
+let reportImageBlob = null;
+
+/* ==================== START EXAM ==================== */
+function startExam(){
+  const nameInput = document.getElementById('studentName');
+  const name = nameInput.value.trim();
+  if(!name){
+    nameInput.focus();
+    nameInput.style.borderColor = '#a41e22';
+    nameInput.placeholder = '⚠️ لطفاً ابتدا نام خود را وارد کنید';
+    setTimeout(()=>{ nameInput.style.borderColor = ''; }, 2000);
+    return;
+  }
+  currentStudentName = name;
+
+  const selected = shuffle(questionBank).slice(0, QUESTIONS_PER_EXAM);
+  examQuestions = selected.map(q => {
+    const opts = q.options.map((text, i) => ({ text, isCorrect: i === q.correct }));
+    const shuffled = shuffle(opts);
+    const newCorrect = shuffled.findIndex(o => o.isCorrect);
+    return { q: q.q, options: shuffled.map(o => o.text), correct: newCorrect };
+  });
+  userAnswers = new Array(examQuestions.length).fill(null);
+
+  document.getElementById('examIntro').style.display = 'none';
+  document.getElementById('examReport').style.display = 'none';
+  document.getElementById('examRunning').style.display = 'block';
+  document.getElementById('displayName').textContent = currentStudentName;
+
+  renderQuestions();
+  updateExamProgress();
+
+  setExamLock(true);
+
+  timeLeft = EXAM_TIME_SECONDS;
+  examStartTime = new Date();
+  updateTimerDisplay();
+  if(timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      submitExam(true);
+    }
+  }, 1000);
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ==================== RENDER QUESTIONS ==================== */
+function renderQuestions(){
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  examQuestions.forEach((item, idx) => {
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.style.animationDelay = (idx * 0.05) + 's';
+    const num = document.createElement('span');
+    num.className = 'q-num';
+    num.textContent = 'سؤال ' + toFa(idx + 1);
+    block.appendChild(num);
+    const qText = document.createElement('div');
+    qText.className = 'q-text';
+    qText.textContent = item.q;
+    block.appendChild(qText);
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'options';
+    item.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.type = 'button';
+      btn.innerHTML = `<span class="bullet"></span><span>${opt}</span>`;
+      btn.onclick = () => selectAnswer(idx, i, block);
+      optsWrap.appendChild(btn);
+    });
+    block.appendChild(optsWrap);
+    container.appendChild(block);
+  });
+}
+
+function selectAnswer(qIdx, optIdx, block){
+  userAnswers[qIdx] = optIdx;
+  block.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+  block.querySelectorAll('.opt')[optIdx].classList.add('selected');
+  updateExamProgress();
+}
+
+function updateExamProgress(){
+  const answered = userAnswers.filter(a => a !== null).length;
+  document.getElementById('answeredCount').textContent = toFa(answered);
+  const pct = (answered / examQuestions.length) * 100;
+  document.getElementById('examProgress').style.width = pct + '%';
+}
+
+function updateTimerDisplay(){
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  document.getElementById('timerDisplay').textContent =
+    toFa(String(m).padStart(2,'0')) + ':' + toFa(String(s).padStart(2,'0'));
+  const el = document.getElementById('timerDisplay');
+  if(timeLeft <= 60){
+    el.style.color = 'var(--red)';
+    el.style.fontWeight = '900';
+    el.style.animation = 'bounce 1s ease-in-out infinite';
+  }
+}
+
+/* ==================== SUBMIT ==================== */
+function submitExam(autoSubmit = false){
+  const unanswered = userAnswers.filter(a => a === null).length;
+  if(!autoSubmit && unanswered > 0){
+    if(!confirm('شما به ' + toFa(unanswered) + ' سؤال پاسخ نداده‌اید. آیا از پایان آزمون مطمئن هستید؟')) return;
+  }
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+
+  let correctCount = 0;
+  userAnswers.forEach((ans, i) => {
+    if(ans === examQuestions[i].correct) correctCount++;
+  });
+  const total = examQuestions.length;
+  const wrongCount = total - correctCount;
+  const percent = Math.round((correctCount / total) * 100);
+  const pass = correctCount >= Math.ceil(total / 2);
+
+  document.getElementById('examRunning').style.display = 'none';
+  document.getElementById('examReport').style.display = 'block';
+  document.getElementById('sharePanel').style.display = 'none';
+  document.getElementById('imgPreview').style.display = 'none';
+  reportImageBlob = null;
+
+  renderReportCard(correctCount, wrongCount, total, percent, pass);
+  setExamLock(false);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderReportCard(correct, wrong, total, percent, pass){
+  const now = new Date();
+  const dateStr = toFa(now.toLocaleDateString('fa-IR'));
+  const timeStr = toFa(now.toLocaleTimeString('fa-IR', {hour:'2-digit', minute:'2-digit'}));
+  const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+  const em = Math.floor(elapsed / 60);
+  const es = elapsed % 60;
+  const elapsedStr = toFa(String(em).padStart(2,'0')) + ':' + toFa(String(es).padStart(2,'0'));
+
+  document.getElementById('reportStudent').innerHTML = `
+    <div class="field"><span class="lbl">نام دانش‌آموز</span><span class="val">${escapeHtml(currentStudentName)}</span></div>
+    <div class="field"><span class="lbl">پایه و رشته</span><span class="val">دهم ـ ادبیات و علوم انسانی</span></div>
+    <div class="field"><span class="lbl">تاریخ آزمون</span><span class="val">${dateStr}</span></div>
+    <div class="field"><span class="lbl">ساعت شروع</span><span class="val">${timeStr}</span></div>
+    <div class="field"><span class="lbl">مدت پاسخ‌گویی</span><span class="val">${elapsedStr}</span></div>
+  `;
+
+  const score20 = ((correct / total) * 20).toFixed(2);
+  document.getElementById('scoreSummary').innerHTML = `
+    <div class="score-box correct"><span class="big">${toFa(correct)}</span><span class="lbl">پاسخ صحیح</span></div>
+    <div class="score-box wrong"><span class="big">${toFa(wrong)}</span><span class="lbl">پاسخ غلط</span></div>
+    <div class="score-box percent"><span class="big">${toFa(percent)}٪</span><span class="lbl">درصد موفقیت</span></div>
+    <div class="score-box percent"><span class="big">${toFa(score20)}</span><span class="lbl">نمره از ۲۰</span></div>
+  `;
+
+  let grade = '';
+  if(percent >= 90) grade = 'عالی 🌟';
+  else if(percent >= 75) grade = 'خیلی خوب ✨';
+  else if(percent >= 50) grade = 'خوب 👍';
+  else grade = 'نیاز به تلاش بیشتر 📚';
+
+  const verdictEl = document.getElementById('verdict');
+  verdictEl.className = 'verdict ' + (pass ? 'pass' : 'fail');
+  verdictEl.innerHTML = pass
+    ? `<span class="emoji">🎉</span>قبول در آزمون<span class="grade">رتبهٔ کیفی: ${grade}</span>`
+    : `<span class="emoji">📚</span>نیاز به تلاش بیشتر<span class="grade">رتبهٔ کیفی: ${grade}</span>`;
+
+  const review = document.getElementById('reviewList');
+  review.innerHTML = '';
+  examQuestions.forEach((q, i) => {
+    const userAns = userAnswers[i];
+    const isCorrect = userAns === q.correct;
+    const item = document.createElement('div');
+    item.className = 'review-item ' + (isCorrect ? 'correct' : 'wrong');
+    const userAnsText = userAns !== null ? q.options[userAns] : '(بدون پاسخ)';
+    const correctText = q.options[q.correct];
+    item.innerHTML = `
+      <div class="rq">سؤال ${toFa(i+1)}: ${escapeHtml(q.q)}</div>
+      <span class="ra user-ans"><span class="tag">${isCorrect ? '✓ پاسخ شما:' : '✗ پاسخ شما:'}</span>${escapeHtml(userAnsText)}</span>
+      ${!isCorrect ? `<span class="ra correct-ans"><span class="tag">✓ پاسخ صحیح:</span>${escapeHtml(correctText)}</span>` : ''}
+    `;
+    review.appendChild(item);
+  });
+}
+
+/* ==================== IMAGE ==================== */
+async function generateReportImage(){
+  const card = document.getElementById('reportCard');
+  const overlay = document.getElementById('loadingOverlay');
+  overlay.classList.add('show');
+
+  try {
+    await new Promise(r => setTimeout(r, 300));
+    const canvas = await html2canvas(card, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      allowTaint: true,
+      logging: false,
+      windowWidth: card.scrollWidth,
+      windowHeight: card.scrollHeight
+    });
+
+    canvas.toBlob(blob => {
+      reportImageBlob = blob;
+      const url = URL.createObjectURL(blob);
+      document.getElementById('reportImg').src = url;
+      document.getElementById('sharePanel').style.display = 'block';
+      document.getElementById('imgPreview').style.display = 'block';
+      overlay.classList.remove('show');
+      showToast('✅ کارنامهٔ تصویری آماده شد');
+      setTimeout(() => {
+        document.getElementById('sharePanel').scrollIntoView({behavior:'smooth', block:'center'});
+      }, 200);
+    }, 'image/png', 0.95);
+
+  } catch(err){
+    console.error(err);
+    overlay.classList.remove('show');
+    showToast('⚠️ خطا در ساخت تصویر. دوباره تلاش کنید.');
+  }
+}
+
+/* ==================== SHARE ==================== */
+async function shareNative(){
+  if(!reportImageBlob){
+    showToast('ابتدا روی «ساخت تصویر کارنامه» بزنید');
+    return;
+  }
+  const file = new File([reportImageBlob], `کارنامه-${currentStudentName}.png`, { type:'image/png' });
+
+  if(navigator.canShare && navigator.canShare({ files: [file] })){
+    try {
+      await navigator.share({
+        files: [file],
+        title: 'کارنامهٔ آزمون آمادگی دفاعی',
+        text: `کارنامهٔ ${currentStudentName} ـ درس سوم: انقلاب اسلامی`
+      });
+      showToast('✅ اشتراک‌گذاری انجام شد');
+    } catch(e){
+      if(e.name !== 'AbortError') showToast('اشتراک‌گذاری لغو شد');
+    }
+  } else {
+    showToast('⚠️ مرورگر شما پشتیبانی نمی‌کند. تصویر دانلود می‌شود.');
+    downloadImage();
+  }
+}
+
+function downloadImage(){
+  if(!reportImageBlob){
+    showToast('ابتدا روی «ساخت تصویر کارنامه» بزنید');
+    return;
+  }
+  const url = URL.createObjectURL(reportImageBlob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `کارنامه-${currentStudentName}-${Date.now()}.png`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  showToast('📥 تصویر دانلود شد. اکنون آن را در پیام‌رسان ارسال کنید.');
+}
+
+function shareTo(platform){
+  if(!reportImageBlob){
+    showToast('ابتدا روی «ساخت تصویر کارنامه» بزنید');
+    return;
+  }
+  downloadImage();
+  const msg = encodeURIComponent(`کارنامهٔ آزمون آمادگی دفاعی ـ ${currentStudentName}\nدرس سوم: انقلاب اسلامی\nدبیرستان امام خمینی (ره) سوزا`);
+  let url = '';
+  switch(platform){
+    case 'telegram':  url = `https://t.me/share/url?url=&text=${msg}`; break;
+    case 'whatsapp':  url = `https://wa.me/?text=${msg}`; break;
+    case 'eitaa':     url = `https://eitaa.com/share/url?url=&text=${msg}`; break;
+    case 'bale':      url = `https://ble.ir/share/url?url=&text=${msg}`; break;
+    case 'igap':      url = `https://igap.net/share?text=${msg}`; break;
+  }
+  if(url){
+    setTimeout(() => {
+      window.open(url, '_blank');
+      showToast('💡 تصویر را از گالری انتخاب و ارسال کنید');
+    }, 900);
+  }
+}
+
+/* ==================== RESTART ==================== */
+function restartExam(){
+  document.getElementById('studentName').value = '';
+  document.getElementById('examReport').style.display = 'none';
+  document.getElementById('examRunning').style.display = 'none';
+  document.getElementById('examIntro').style.display = 'block';
+  document.getElementById('sharePanel').style.display = 'none';
+  document.getElementById('imgPreview').style.display = 'none';
+  reportImageBlob = null;
+  setExamLock(false);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
