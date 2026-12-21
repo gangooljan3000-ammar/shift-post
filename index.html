@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پورتال برنامه‌های آموزشی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3d3656;--mut:#857f9f;--line:#ffffffb3}
+*{box-sizing:border-box;margin:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);min-height:100vh;padding:0 1.25rem 3rem;
+ background:radial-gradient(60rem 40rem at 90% -10%,#efe9ff,transparent 60%),radial-gradient(50rem 40rem at -10% 20%,#dff6ee,transparent 60%),radial-gradient(50rem 40rem at 60% 110%,#ffeadf,transparent 60%),#fbf9ff;background-attachment:fixed}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;align-items:center;gap:1.4rem;padding:2.2rem 0 1.4rem}
+.logo{width:88px;height:88px;border-radius:28px;display:grid;place-items:center;font-size:46px;flex:none;position:relative;background:linear-gradient(145deg,#d8ccff,#a99bf5);
+ box-shadow:0 10px 0 -2px #8a7be0,0 26px 36px -8px #8a7be077,inset 0 3px 0 #ffffffaa;transform:rotate(-6deg);animation:bob 5s ease-in-out infinite}
+.logo::after,.tile::after{content:"";position:absolute;inset:5px 9px auto 9px;height:34%;border-radius:20px 20px 40px 40px;background:linear-gradient(#ffffff88,#ffffff00)}
+.logo span,.tile span{position:relative;z-index:1;filter:drop-shadow(0 5px 3px #00000030)}
+@keyframes bob{50%{transform:rotate(-6deg) translateY(-6px)}}
+h1{font-size:clamp(1.6rem,4.5vw,2.4rem);font-weight:800;line-height:1.4}
+.sub{color:var(--mut);margin-top:.2rem}
+.bar{display:flex;gap:.6rem;margin:.2rem 0 1.4rem;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:200px;border:2px solid var(--line);background:#ffffffcc;border-radius:18px;padding:.8rem 1.2rem;font:inherit;color:var(--ink);box-shadow:0 8px 24px -12px #7c6fd055;outline:none}
+:focus-visible{outline:3px solid #8a7be0;outline-offset:2px}
+.btn{font:inherit;font-weight:600;border:0;cursor:pointer;border-radius:16px;padding:.75rem 1.1rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:#fff;box-shadow:0 5px 0 #e6e0f5,0 12px 20px -10px #7c6fd055;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #e6e0f5}
+.sq{width:46px;padding:.75rem 0}
+.mini{width:40px;padding:.55rem 0;border-radius:13px}
+.t{display:none!important}
+body.teacher .t{display:inline-flex!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.6rem 1.3rem;perspective:900px}
+.card{background:#ffffffcc;border:2px solid var(--line);border-radius:28px;padding:1.3rem;display:flex;flex-direction:column;gap:1rem;box-shadow:0 18px 40px -22px #6a5bc477;backdrop-filter:blur(8px)}
+.tile{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:44px;position:relative;flex:none;background:linear-gradient(145deg,var(--a),var(--b));
+ box-shadow:0 9px 0 -1px var(--d),0 22px 26px -10px var(--d),inset 0 3px 0 #ffffffb0;transform:rotateX(10deg) rotateY(-12deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile.sm{width:60px;height:60px;font-size:32px;border-radius:20px}
+.card:hover .tile{transform:rotateX(0) rotateY(0) translateY(-6px) scale(1.06)}
+.card h2{font-size:1.08rem;font-weight:700;line-height:1.6}
+.meta{color:var(--mut);font-size:.82rem;margin-top:.2rem}
+.acts{display:flex;gap:.5rem;margin-top:auto;flex-wrap:wrap}
+.go{flex:1;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 5px 0 var(--d)}
+.go:active{box-shadow:0 2px 0 var(--d)}
+.subj{display:flex;align-items:center;gap:1rem;margin:2.2rem 0 1.3rem;flex-wrap:wrap}
+.subj h2{font-size:1.3rem;font-weight:800}
+.subj .grow{flex:1;min-width:140px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:2.5rem 1rem;line-height:2}
+.empty b{display:block;font-size:3rem}
+.toast{position:fixed;inset:auto 50% 1.6rem auto;transform:translate(50%,30px);background:var(--ink);color:#fff;padding:.8rem 1.4rem;border-radius:16px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translate(50%,0)}
+footer{margin-top:3rem;text-align:center}
+footer button{background:none;border:0;color:var(--mut);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}
+dialog{border:0;border-radius:28px;padding:1.6rem;max-width:460px;width:92%;color:var(--ink);font-family:inherit;box-shadow:0 30px 80px -20px #4b3aa088;margin:auto}
+dialog::backdrop{background:#3d365655;backdrop-filter:blur(4px)}
+dialog h3{margin-bottom:.6rem}
+dialog input{width:100%;font:inherit;padding:.7rem 1rem;border:2px solid #e6e0f5;border-radius:14px;margin-top:.8rem}
+dialog .h{color:var(--mut);font-size:.82rem;line-height:1.9;margin-top:.5rem}
+.row{display:flex;gap:.6rem;margin-top:1.2rem}
+.pri{flex:1;background:linear-gradient(145deg,#cbbcff,#a99bf5);box-shadow:0 5px 0 #8a7be0}
+#msg{margin-top:.7rem;font-size:.88rem;line-height:1.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div class="logo" aria-hidden="true"><span id="lg">🎓</span></div>
+  <div><h1 id="h1">برنامه‌های آموزشی</h1><p class="sub" id="sb"></p></div>
+ </header>
+ <div class="bar" id="bar"></div>
+ <main id="app" aria-live="polite"><div class="empty"><b>⏳</b>در حال بارگذاری…</div></main>
+ <footer><button id="login">ورود معلم</button></footer>
+</div>
+
+<dialog id="tdlg">
+ <h3>ورود معلم</h3>
+ <p class="h">برای ساخت کلاس و بارگذاری درس، توکن گیت‌هاب لازم است. در گیت‌هاب: Settings ← Developer settings ← Fine-grained tokens. دسترسی Contents: Read and write فقط برای همین مخزن. توکن فقط روی همین دستگاه می‌ماند.</p>
+ <input id="tok" type="password" dir="ltr" placeholder="github_pat_…" autocomplete="off">
+ <div class="row"><button class="btn pri" id="tokOk">ورود</button><button class="btn" data-close>بستن</button></div>
+</dialog>
+
+<dialog id="udlg">
+ <h3 id="utitle">بارگذاری درس</h3>
+ <input id="files" type="file" accept=".html,.htm" multiple>
+ <p class="h">نام فایل را انگلیسی بگذارید (مثلاً fractions-1.html) تا لینک کوتاه و تمیز شود. عنوان کارت از تگ title داخل فایل خوانده می‌شود.</p>
+ <p id="msg"></p>
+ <div class="row"><button class="btn pri" id="upBtn">بارگذاری</button><button class="btn" data-close>بستن</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* اگر آدرس سایت شما github.io نیست، این دو مقدار را پر کنید */
+const CONFIG={owner:'',repo:''};
+
+const $=s=>document.querySelector(s);
+let {owner,repo}=CONFIG;
+if(!owner&&location.hostname.endsWith('.github.io')){
+  owner=location.hostname.split('.')[0];
+  const sg=location.pathname.split('/')[1];
+  repo=(!sg||/\.html?$/.test(sg))?location.hostname:sg;
+}
+const base=location.origin+location.pathname.replace(/[^/]*$/,'');
+const API=`https://api.github.com/repos/${owner}/${repo}/contents/`;
+const tok=()=>{try{return localStorage.getItem('gh_token')||''}catch(e){return''}};
+const isT=()=>!!tok();
+const H=()=>({Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json'});
+const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+
+const PAL=[['#d8ccff','#a99bf5','#8a7be0'],['#ffd9c2','#ffa987','#ec8a63'],['#c6f1e1','#82d9b8','#5cbd97'],['#c9e6ff','#86c3f5','#5fa6e0'],['#ffefb5','#ffd35e','#e8b53a'],['#ffd0e3','#ff9cc2','#e978a4']];
+const ICONS=[[/ریاض|حساب|هندس|math/i,'🔢'],[/علوم|زیست|فیزیک|شیمی|science/i,'🔬'],[/فارسی|ادب|املا|نگارش|خواندن/i,'📖'],[/انگلیس|english|زبان/i,'🌍'],[/قرآن|دین|هدیه/i,'🕌'],[/هنر|نقاش|art/i,'🎨'],[/اجتماع|تاریخ|جغراف/i,'🗺️'],[/کامپیوتر|برنامه|code|فناوری/i,'💻'],[/موسیق/i,'🎵'],[/ورزش/i,'⚽']];
+const FALL=['📚','🧩','🚀','🌈','🧠','⭐','🎯','🦄'];
+const CLS=['🎒','🏫','✏️','🍎','🌻','🦋'];
+let cfg={classes:[]},lessons=[],q='',target={};
+
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const pal=id=>{const p=PAL[hash(id)%PAL.length];return`--a:${p[0]};--b:${p[1]};--d:${p[2]}`};
+const subIcon=s=>{for(const[r,e]of ICONS)if(r.test(s.name))return e;return FALL[hash(s.id)%FALL.length]};
+const fix=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
+const nice=n=>fix(n).replace(/\.html?$/i,'').replace(/[_-]/g,' ');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=d=>{try{return d?new Date(d).toLocaleDateString('fa-IR'):''}catch(e){return''}};
+const newId=()=>'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,4);
+const lUrl=l=>`${base}lessons/${l.c}/${l.s}/${encodeURIComponent(l.name)}`;
+const cLink=(c,s)=>`${base}?c=${c}${s?'&s='+s:''}`;
+const cnt=(c,s)=>lessons.filter(l=>l.c===c&&(!s||l.s===s)).length;
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+async function copy(t){
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+  toast('لینک کپی شد ✓')
+}
+function share(title,url){navigator.share?navigator.share({title,text:title,url}).catch(()=>{}):copy(url)}
+
+/* ---------- GitHub ---------- */
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+async function put(path,u8,msg){
+  const api=API+enc(path);let sha;
+  const g=await fetch(api,{headers:H()});if(g.ok)sha=(await g.json()).sha;
+  const r=await fetch(api,{method:'PUT',headers:H(),body:JSON.stringify({message:msg,content:b64(u8),sha})});
+  if(!r.ok)throw new Error(r.status);
+}
+async function del(path){
+  const api=API+enc(path);
+  const g=await fetch(api,{headers:H()});if(!g.ok)throw new Error(g.status);
+  const r=await fetch(api,{method:'DELETE',headers:H(),body:JSON.stringify({message:'delete '+path,sha:(await g.json()).sha})});
+  if(!r.ok)throw new Error(r.status);
+}
+async function saveCfg(){
+  try{await put('config.json',new TextEncoder().encode(JSON.stringify(cfg,null,1)),'update config');return true}
+  catch(e){toast('ذخیره نشد. توکن و دسترسی آن را بررسی کنید.');return false}
+}
+async function getCfg(T){
+  if(T&&owner){try{const r=await fetch(API+'config.json',{headers:H()});
+    if(r.ok){const j=await r.json();return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0))))}}catch(e){}}
+  try{const r=await fetch('config.json?'+Date.now());if(r.ok)return await r.json()}catch(e){}
+  return{classes:[]};
+}
+async function getLessons(T){
+  let man=[];
+  try{const r=await fetch('lessons.json?'+Date.now());if(r.ok)man=await r.json()}catch(e){}
+  if(!T&&man.length)return man;
+  if(owner){try{
+    const r=await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`,{headers:T?H():{}});
+    if(r.ok){const j=await r.json();
+      return j.tree.filter(f=>f.type==='blob'&&/^lessons\/[^/]+\/[^/]+\/[^/]+\.html?$/i.test(f.path)).map(f=>{
+        const[,c,s,name]=f.path.split('/');
+        return man.find(x=>x.c===c&&x.s===s&&x.name===name)||{c,s,name,title:nice(name),date:''}})}
+  }catch(e){}}
+  return man;
+}
+
+/* ---------- views ---------- */
+function head(t,s,e){$('#h1').textContent=t;$('#sb').textContent=s;$('#lg').textContent=e;document.title=t}
+function render(){
+  const sp=new URLSearchParams(location.search),cid=sp.get('c'),sid=sp.get('s');
+  document.body.classList.toggle('teacher',isT());
+  $('#login').textContent=isT()?'خروج معلم':'ورود معلم';
+  const C=cfg.classes.find(x=>x.id===cid);
+  if(!cid)return home();
+  if(!C){head('کلاس پیدا نشد','','🧭');$('#bar').innerHTML=`<a class="btn" href="${base}" data-nav>→ همه کلاس‌ها</a>`;$('#app').innerHTML='<div class="empty"><b>🧭</b>این کلاس وجود ندارد یا لینک قدیمی است.</div>';return}
+  cls(C,C.subjects.find(x=>x.id===sid));
+}
+function home(){
+  head('برنامه‌های آموزشی','کلاس خود را انتخاب کنید.','🎓');
+  $('#bar').innerHTML='<button class="btn t" data-a="addC">＋ کلاس جدید</button>';
+  $('#app').innerHTML=`<div class="grid">${cfg.classes.map(c=>`
+   <article class="card" style="${pal(c.id)}">
+    <div class="tile"><span>${CLS[hash(c.id)%CLS.length]}</span></div>
+    <div><h2>${esc(c.name)}</h2><div class="meta">${c.subjects.length} درس‌دهی، ${cnt(c.id)} فایل</div></div>
+    <div class="acts">
+     <a class="btn go" href="?c=${c.id}" data-nav>ورود به کلاس</a>
+     <button class="btn sq" data-a="copyC" data-c="${c.id}" title="کپی لینک کلاس" aria-label="کپی لینک کلاس">🔗</button>
+     <button class="btn sq" data-a="shareC" data-c="${c.id}" title="ارسال" aria-label="ارسال لینک کلاس">📤</button>
+     <button class="btn mini t" data-a="renC" data-c="${c.id}" title="تغییر نام" aria-label="تغییر نام">✏️</button>
+     <button class="btn mini t" data-a="delC" data-c="${c.id}" title="حذف" aria-label="حذف">🗑️</button>
+    </div></article>`).join('')||`<div class="empty"><b>🌱</b>هنوز کلاسی تعریف نشده است.<br><span class="t">با «کلاس جدید» شروع کنید.</span></div>`}</div>`;
+}
+function cls(C,S){
+  const subs=S?[S]:C.subjects;
+  head(C.name+(S?' ، '+S.name:''),S?'درس‌های این بخش':'درس مورد نظر را پیدا کنید.',S?subIcon(S):CLS[hash(C.id)%CLS.length]);
+  const back=S?`<a class="btn" href="?c=${C.id}" data-nav>→ ${esc(C.name)}</a>`:(isT()?`<a class="btn" href="${base}" data-nav>→ همه کلاس‌ها</a>`:'');
+  $('#bar').innerHTML=`${back}<input class="search" id="q" type="search" placeholder="جستجوی درس…" aria-label="جستجو" value="${esc(q)}">
+   <button class="btn" data-a="copyC" data-c="${C.id}" ${S?`data-s="${S.id}"`:''}>🔗 کپی لینک ${S?'این درس‌دهی':'کلاس'}</button>
+   ${S?'':'<button class="btn t" data-a="addS" data-c="'+C.id+'">＋ درس‌دهی جدید</button>'}`;
+  const out=subs.map(s=>{
+    const L=lessons.filter(l=>l.c===C.id&&l.s===s.id&&(l.title+l.name).toLowerCase().includes(q.toLowerCase()));
+    return `<section style="${pal(s.id)}"><div class="subj">
+     <div class="tile sm"><span>${subIcon(s)}</span></div>
+     <div class="grow"><h2>${esc(s.name)}</h2><div class="meta">${cnt(C.id,s.id)} فایل</div></div>
+     ${S?'':`<a class="btn" href="?c=${C.id}&s=${s.id}" data-nav>فقط این درس</a><button class="btn sq" data-a="copyC" data-c="${C.id}" data-s="${s.id}" title="کپی لینک این درس‌دهی" aria-label="کپی لینک">🔗</button>`}
+     <button class="btn t" data-a="up" data-c="${C.id}" data-s="${s.id}">＋ افزودن فایل</button>
+     <button class="btn mini t" data-a="renS" data-c="${C.id}" data-s="${s.id}" aria-label="تغییر نام">✏️</button>
+     <button class="btn mini t" data-a="delS" data-c="${C.id}" data-s="${s.id}" aria-label="حذف">🗑️</button></div>
+     <div class="grid">${L.map(l=>`<article class="card"><div style="display:flex;gap:1rem;align-items:center"><div class="tile sm"><span>${subIcon(s)}</span></div>
+       <div><h2>${esc(l.title)}</h2><div class="meta">${fmt(l.date)}</div></div></div>
+       <div class="acts"><a class="btn go" href="${lUrl(l)}">ورود به درس</a>
+       <button class="btn sq" data-a="copyL" data-i="${lessons.indexOf(l)}" title="کپی لینک" aria-label="کپی لینک">🔗</button>
+       <button class="btn sq" data-a="shareL" data-i="${lessons.indexOf(l)}" title="ارسال" aria-label="ارسال">📤</button>
+       <button class="btn mini t" data-a="delL" data-i="${lessons.indexOf(l)}" aria-label="حذف">🗑️</button></div></article>`).join('')
+       ||`<div class="empty"><b>🌱</b>${q?'درسی با این نام نیست.':'هنوز فایلی در این بخش نیست.'}</div>`}</div></section>`}).join('');
+  $('#app').innerHTML=out||'<div class="empty"><b>🌱</b>هنوز درس‌دهی‌ای برای این کلاس تعریف نشده است.</div>';
+  const qi=$('#q');if(qi)qi.oninput=e=>{q=e.target.value;const p=e.target.selectionStart;cls(C,S);const n=$('#q');n.focus();n.setSelectionRange(p,p)};
+}
+
+/* ---------- actions ---------- */
+function go(url){history.pushState(null,'',url);q='';render();scrollTo(0,0)}
+addEventListener('popstate',render);
+document.addEventListener('click',async e=>{
+  const a=e.target.closest('a[data-nav]');
+  if(a){e.preventDefault();return go(a.getAttribute('href'))}
+  if(e.target.closest('[data-close]'))return e.target.closest('dialog').close();
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const d=b.dataset,C=cfg.classes.find(x=>x.id===d.c),S=C&&C.subjects.find(x=>x.id===d.s),l=lessons[d.i];
+  switch(d.a){
+   case'copyC':return copy(cLink(d.c,d.s));
+   case'shareC':return share(C.name,cLink(d.c));
+   case'copyL':return copy(lUrl(l));
+   case'shareL':return share(l.title,lUrl(l));
+   case'addC':{const n=(prompt('نام کلاس (مثلاً پنجم الف):')||'').trim();if(!n)return;cfg.classes.push({id:newId(),name:n,subjects:[]});if(await saveCfg())render();return}
+   case'addS':{const n=(prompt('نام درس (مثلاً ریاضی):')||'').trim();if(!n)return;C.subjects.push({id:newId(),name:n});if(await saveCfg())render();return}
+   case'renC':case'renS':{const o=S||C,n=(prompt('نام جدید:',o.name)||'').trim();if(!n)return;o.name=n;if(await saveCfg())render();return}
+   case'delC':if(C.subjects.length)return toast('ابتدا درس‌دهی‌های این کلاس را حذف کنید');
+     if(!confirm('کلاس «'+C.name+'» حذف شود؟'))return;cfg.classes=cfg.classes.filter(x=>x!==C);if(await saveCfg())render();return;
+   case'delS':if(cnt(d.c,d.s))return toast('ابتدا فایل‌های این درس را حذف کنید');
+     if(!confirm('درس «'+S.name+'» حذف شود؟'))return;C.subjects=C.subjects.filter(x=>x!==S);if(await saveCfg())render();return;
+   case'delL':if(!confirm('فایل «'+l.title+'» حذف شود؟'))return;
+     try{await del(`lessons/${l.c}/${l.s}/${l.name}`);lessons.splice(d.i,1);render();toast('حذف شد')}catch(e){toast('حذف نشد. دسترسی توکن را بررسی کنید.')}return;
+   case'up':target={c:d.c,s:d.s};$('#utitle').textContent=`بارگذاری در: ${C.name} ، ${S.name}`;$('#msg').textContent='';$('#files').value='';$('#udlg').showModal();return;
+  }
+});
+$('#upBtn').onclick=async()=>{
+  const files=[...$('#files').files],msg=$('#msg');
+  if(!files.length){msg.textContent='یک یا چند فایل HTML انتخاب کنید.';return}
+  let ok=0;
+  for(const f of files){
+    msg.textContent=`در حال بارگذاری ${f.name} …`;
+    const u8=new Uint8Array(await f.arrayBuffer());
+    try{await put(`lessons/${target.c}/${target.s}/${f.name}`,u8,'add '+f.name)}
+    catch(e){msg.textContent=`بارگذاری ${f.name} انجام نشد (کد ${e.message}). توکن و دسترسی آن را بررسی کنید.`;render();return}
+    const t=(new TextDecoder().decode(u8.subarray(0,20000)).match(/<title[^>]*>([^<]*)<\/title>/i)||[])[1];
+    lessons=lessons.filter(l=>!(l.c===target.c&&l.s===target.s&&l.name===f.name));
+    lessons.unshift({c:target.c,s:target.s,name:f.name,title:(t&&t.trim())||nice(f.name),date:new Date().toISOString()});ok++;
+  }
+  render();msg.textContent=`${ok} فایل بارگذاری شد ✓ حدود یک تا دو دقیقه بعد لینک‌ها برای دانش‌آموزان فعال می‌شوند.`;
+};
+$('#login').onclick=async()=>{
+  if(isT()){try{localStorage.removeItem('gh_token')}catch(e){}await init();return}
+  $('#tok').value='';$('#tdlg').showModal()};
+$('#tokOk').onclick=async()=>{
+  const v=$('#tok').value.trim();if(!v)return;
+  try{localStorage.setItem('gh_token',v)}catch(e){return toast('ذخیره توکن در این مرورگر ممکن نیست')}
+  $('#tdlg').close();await init();toast('وارد شدید ✓')};
+
+async function init(){
+  const T=isT();
+  [cfg,lessons]=await Promise.all([getCfg(T),getLessons(T)]);
+  cfg.classes=cfg.classes||[];cfg.classes.forEach(c=>c.subjects=c.subjects||[]);
+  render();
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+ "classes": [
+  { "id": "demo", "name": "کلاس نمونه", "subjects": [ { "id": "math", "name": "ریاضی" } ] }
+ ]
+}
