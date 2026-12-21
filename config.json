@@ -13,7 +13,12 @@
   {
    "id": "kmxxqs9ifj5",
    "name": "دهم انسانی",
-   "subjects": []
+   "subjects": [
+    {
+     "id": "kmxxqtauva4",
+     "name": "عربی"
+    }
+   ]
   }
  ]
 }
