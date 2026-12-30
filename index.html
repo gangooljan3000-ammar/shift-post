@@ -82,6 +82,13 @@ dialog .h{color:var(--mut);font-size:.82rem;line-height:1.9;margin-top:.5rem}
 .row{display:flex;gap:.6rem;margin-top:1.2rem}
 .pri{flex:1;background:linear-gradient(145deg,#cbbcff,#a99bf5);box-shadow:0 4px 0 #8a7be0}
 #msg{margin-top:.7rem;font-size:.88rem;line-height:1.8}
+.kb{display:flex;align-items:center;gap:.9rem;text-decoration:none;color:var(--ink);margin-bottom:1.1rem;padding:1rem 1.2rem}
+.kb>div{flex:1}.kic{font-size:2.2rem}
+.kv{display:flex;flex-direction:column;align-items:center;gap:.9rem;text-align:center;max-width:480px;margin:1rem auto;padding:1.6rem 1.2rem}
+.kv .search,.kv .btn{width:100%;flex:none}
+.kv .search{text-align:center;font-size:1.15rem}
+.ok{width:100%;display:flex;flex-direction:column;gap:.7rem;font-weight:600}
+.err{color:#c2476b;font-weight:600}
 @media(min-width:640px){:root{--pad:1.5rem}.cl{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.ls{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}.logo{width:80px;height:80px;font-size:42px}}
 @media(max-width:639px){dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:28px 28px 0 0;padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -108,7 +115,7 @@ dialog .h{color:var(--mut);font-size:.82rem;line-height:1.9;margin-top:.5rem}
 <dialog id="udlg">
  <h3 id="utitle">بارگذاری درس</h3>
  <input id="files" type="file" accept=".html,.htm" multiple>
- <p class="h">نام فایل را انگلیسی بگذارید (مثلاً fractions-1.html).</p>
+ <p class="h" id="uhelp">نام فایل را انگلیسی بگذارید (مثلاً fractions-1.html).</p>
  <p id="msg"></p>
  <div class="row"><button class="btn pri" id="upBtn">بارگذاری</button><button class="btn" data-close>بستن</button></div>
 </dialog>
@@ -209,6 +216,7 @@ function render(){
   }
   if(!C){head('کلاس پیدا نشد','','🧭');$('#bar').innerHTML=`<a class="btn" href="${base}" data-nav>→ همه کلاس‌ها</a>`;$('#app').innerHTML='<div class="empty"><b>🧭</b>این کلاس وجود ندارد یا لینک قدیمی است.</div>';return}
   try{localStorage.setItem('last_c',C.id)}catch(e){}
+  if(sp.get('k'))return cardView(C);
   cls(C,C.subjects.find(x=>x.id===sid));
 }
 function home(){
@@ -251,8 +259,57 @@ function cls(C,S){
        <button class="btn sq" data-a="shareL" data-i="${lessons.indexOf(l)}" aria-label="ارسال">📤</button>
        <button class="btn mini" data-a="delL" data-i="${lessons.indexOf(l)}" aria-label="حذف">🗑️</button></div></article>`).join('')
        ||`<div class="empty"><b>🌱</b>${q?'درسی با این نام نیست.':'به‌زودی درس‌ها اضافه می‌شوند.'}</div>`}</div></section>`}).join('');
-  $('#app').innerHTML=chips+(out||'<div class="empty"><b>🌱</b>هنوز درسی برای این کلاس تعریف نشده است.</div>');
+  const kb=(C.cards||isT())&&!S?`<a class="card kb" href="?c=${C.id}&k=1" data-nav style="--a:#ffd9c2;--b:#ffa987;--d:#ec8a63"><span class="kic">📄</span><div><h2>کارنامه</h2><div class="meta">با کد دانش‌آموزی ببین و دانلود کن</div></div><span class="play" aria-hidden="true">▶</span></a>`:'';
+  $('#app').innerHTML=kb+chips+(out||'<div class="empty"><b>🌱</b>هنوز درسی برای این کلاس تعریف نشده است.</div>');
   const qi=$('#q');if(qi)qi.oninput=e=>{q=e.target.value;const p=e.target.selectionStart;cls(C,S);const n=$('#q');n.focus();n.setSelectionRange(p,p)};
+}
+
+/* ---------- کارنامه (رمزگذاری‌شده) ---------- */
+const te=new TextEncoder();
+const normCode=v=>String(v).trim().toLowerCase().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,'');
+const hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function cardId(c,code){return hex(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(c+'|'+code)))).slice(0,32)}
+async function cardKey(c,code,salt){const m=await crypto.subtle.importKey('raw',te.encode(c+'|'+code),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encCard(c,code,pdf){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await cardKey(c,code,salt),pdf));
+  const o=new Uint8Array(28+ct.length);o.set(salt);o.set(iv,16);o.set(ct,28);return o}
+async function decCard(c,code,buf){const u=new Uint8Array(buf);
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(16,28)},await cardKey(c,code,u.slice(0,16)),u.slice(28))}
+
+function cardView(C){
+  head('کارنامه '+C.name,'کد دانش‌آموزی‌ات را وارد کن','📄');
+  $('#bar').innerHTML=`<a class="btn sq" href="?c=${C.id}" data-nav aria-label="بازگشت">→</a><button class="btn t" data-a="copyK" data-c="${C.id}">🔗 لینک کارنامه</button><button class="btn t" data-a="upK" data-c="${C.id}">＋ بارگذاری</button>`;
+  $('#app').innerHTML=`<div class="card kv" style="--a:#ffd9c2;--b:#ffa987;--d:#ec8a63"><div class="tile"><span>📄</span></div><h2>کارنامه ${esc(C.name)}</h2>
+   <input id="kc" class="search" dir="ltr" autocomplete="off" autocapitalize="off" placeholder="کد دانش‌آموزی" aria-label="کد دانش‌آموزی">
+   <button class="btn pri" id="kgo">نمایش کارنامه</button><div id="kout" aria-live="polite"></div></div>`;
+  $('#kgo').onclick=()=>getCard(C);$('#kc').onkeydown=e=>{if(e.key==='Enter')getCard(C)};
+}
+let pdfUrl='';
+async function getCard(C){
+  const code=normCode($('#kc').value),out=$('#kout');if(!code)return;
+  out.innerHTML='<div class="meta">⏳ در حال باز کردن…</div>';
+  try{
+    const r=await fetch(`cards/${C.id}/${await cardId(C.id,code)}.bin`,{cache:'no-cache'});
+    if(!r.ok){out.innerHTML=`<div class="err">${r.status===404?'کارنامه‌ای با این کد پیدا نشد. کد را دوباره بررسی کن.':'خطا در دریافت. دوباره تلاش کن.'}</div>`;return}
+    const pdf=await decCard(C.id,code,await r.arrayBuffer());
+    if(pdfUrl)URL.revokeObjectURL(pdfUrl);
+    pdfUrl=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
+    out.innerHTML=`<div class="ok"><div>✅ کارنامه آماده است</div><a class="btn pri" href="${pdfUrl}" target="_blank" rel="noopener">👁️ مشاهده کارنامه</a><a class="btn" href="${pdfUrl}" download="karnameh-${esc(code)}.pdf">⬇️ دانلود PDF</a></div>`;
+  }catch(e){out.innerHTML='<div class="err">کارنامه باز نشد. کد را بررسی کن یا دوباره تلاش کن.</div>'}
+}
+async function cardUp(files,msg){
+  const C=cfg.classes.find(x=>x.id===target.c);let ok=0;const done=[];
+  const pdfs=files.filter(f=>/\.pdf$/i.test(f.name));
+  if(!pdfs.length){msg.textContent='فایل PDF انتخاب کنید.';return}
+  for(const f of pdfs){
+    const code=normCode(f.name.replace(/\.pdf$/i,''));if(!code)continue;
+    msg.textContent=`در حال رمزگذاری و بارگذاری ${code} (${ok+1} از ${pdfs.length}) …`;
+    try{await put(`cards/${C.id}/${await cardId(C.id,code)}.bin`,await encCard(C.id,code,await f.arrayBuffer()),'card');ok++;done.push(code)}
+    catch(e){msg.textContent=`بارگذاری کارنامه ${code} انجام نشد (کد ${e.message}). توکن و دسترسی آن را بررسی کنید.`;return}
+  }
+  if(ok&&!C.cards){C.cards=true;await saveCfg()}
+  msg.textContent=`${ok} کارنامه بارگذاری شد ✓ (${done.join('، ')}). حدود یک تا دو دقیقه بعد برای دانش‌آموزان فعال می‌شود.`;
 }
 
 /* ---------- actions ---------- */
@@ -267,6 +324,8 @@ document.addEventListener('click',async e=>{
   switch(d.a){
    case'copyC':return copy(cLink(d.c,d.s));
    case'shareC':return share(C.name,cLink(d.c));
+   case'copyK':return copy(`${base}?c=${d.c}&k=1`);
+   case'upK':target={c:d.c,card:1};$('#utitle').textContent='بارگذاری کارنامه‌ها: '+C.name;$('#uhelp').textContent='نام هر فایل را کد دانش‌آموزی بگذارید (مثلاً 12345.pdf). کارنامه‌ها رمزگذاری می‌شوند و فقط با همان کد باز می‌شوند.';$('#files').accept='.pdf';$('#msg').textContent='';$('#files').value='';$('#udlg').showModal();return;
    case'copyL':return copy(lUrl(l));
    case'shareL':return share(l.title,lUrl(l));
    case'addC':{const n=(prompt('نام کلاس (مثلاً پنجم الف):')||'').trim();if(!n)return;cfg.classes.push({id:newId(),name:n,subjects:[]});if(await saveCfg())render();return}
@@ -278,12 +337,13 @@ document.addEventListener('click',async e=>{
      if(!confirm('درس «'+S.name+'» حذف شود؟'))return;C.subjects=C.subjects.filter(x=>x!==S);if(await saveCfg())render();return;
    case'delL':if(!confirm('فایل «'+l.title+'» حذف شود؟'))return;
      try{await del(`lessons/${l.c}/${l.s}/${l.name}`);lessons.splice(d.i,1);render();toast('حذف شد')}catch(e){toast('حذف نشد. دسترسی توکن را بررسی کنید.')}return;
-   case'up':target={c:d.c,s:d.s};$('#utitle').textContent=`بارگذاری در: ${C.name} ، ${S.name}`;$('#msg').textContent='';$('#files').value='';$('#udlg').showModal();return;
+   case'up':target={c:d.c,s:d.s};$('#files').accept='.html,.htm';$('#uhelp').textContent='نام فایل را انگلیسی بگذارید (مثلاً fractions-1.html).';$('#utitle').textContent=`بارگذاری در: ${C.name} ، ${S.name}`;$('#msg').textContent='';$('#files').value='';$('#udlg').showModal();return;
   }
 });
 $('#upBtn').onclick=async()=>{
   const files=[...$('#files').files],msg=$('#msg');
-  if(!files.length){msg.textContent='یک یا چند فایل HTML انتخاب کنید.';return}
+  if(!files.length){msg.textContent='یک یا چند فایل انتخاب کنید.';return}
+  if(target.card)return cardUp(files,msg);
   let ok=0;
   for(const f of files){
     msg.textContent=`در حال بارگذاری ${f.name} …`;
