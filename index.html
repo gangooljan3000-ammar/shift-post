@@ -4,60 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>پورتال برنامه‌های آموزشی</title>
+<meta name="theme-color" content="#a99bf5">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="آموزش">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#3d3656;--mut:#857f9f;--line:#ffffffb3}
-*{box-sizing:border-box;margin:0}
-body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);min-height:100vh;padding:0 1.25rem 3rem;
- background:radial-gradient(60rem 40rem at 90% -10%,#efe9ff,transparent 60%),radial-gradient(50rem 40rem at -10% 20%,#dff6ee,transparent 60%),radial-gradient(50rem 40rem at 60% 110%,#ffeadf,transparent 60%),#fbf9ff;background-attachment:fixed}
+[hidden]{display:none!important}
+:root{--ink:#3a3355;--mut:#8a84a6;--line:#ffffffb3;--pad:1.1rem}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);min-height:100dvh;padding:0 var(--pad) calc(2rem + env(safe-area-inset-bottom));
+ background:radial-gradient(40rem 30rem at 100% -5%,#e9e0ff,transparent 60%),radial-gradient(36rem 30rem at -10% 25%,#d9f6ea,transparent 60%),radial-gradient(40rem 32rem at 70% 110%,#ffe6d8,transparent 60%),#faf8ff;background-attachment:fixed}
 .wrap{max-width:1080px;margin:0 auto}
-header{display:flex;align-items:center;gap:1.4rem;padding:2.2rem 0 1.4rem}
-.logo{width:88px;height:88px;border-radius:28px;display:grid;place-items:center;font-size:46px;flex:none;position:relative;background:linear-gradient(145deg,#d8ccff,#a99bf5);
- box-shadow:0 10px 0 -2px #8a7be0,0 26px 36px -8px #8a7be077,inset 0 3px 0 #ffffffaa;transform:rotate(-6deg);animation:bob 5s ease-in-out infinite}
-.logo::after,.tile::after{content:"";position:absolute;inset:5px 9px auto 9px;height:34%;border-radius:20px 20px 40px 40px;background:linear-gradient(#ffffff88,#ffffff00)}
-.logo span,.tile span{position:relative;z-index:1;filter:drop-shadow(0 5px 3px #00000030)}
-@keyframes bob{50%{transform:rotate(-6deg) translateY(-6px)}}
-h1{font-size:clamp(1.6rem,4.5vw,2.4rem);font-weight:800;line-height:1.4}
-.sub{color:var(--mut);margin-top:.2rem}
-.bar{display:flex;gap:.6rem;margin:.2rem 0 1.4rem;flex-wrap:wrap;align-items:center}
-.search{flex:1;min-width:200px;border:2px solid var(--line);background:#ffffffcc;border-radius:18px;padding:.8rem 1.2rem;font:inherit;color:var(--ink);box-shadow:0 8px 24px -12px #7c6fd055;outline:none}
+header{display:flex;align-items:center;gap:1rem;padding:max(1.4rem,env(safe-area-inset-top)) 0 1rem}
+.logo{width:64px;height:64px;border-radius:21px;display:grid;place-items:center;font-size:34px;flex:none;position:relative;background:linear-gradient(145deg,#d8ccff,#a99bf5);
+ box-shadow:0 7px 0 -1px #8a7be0,0 18px 26px -8px #8a7be077,inset 0 2px 0 #ffffffaa;transform:rotate(-6deg);animation:bob 5s ease-in-out infinite}
+.logo::after,.tile::after{content:"";position:absolute;inset:4px 8px auto 8px;height:34%;border-radius:18px 18px 40px 40px;background:linear-gradient(#ffffff88,#ffffff00)}
+.logo span,.tile span{position:relative;z-index:1;filter:drop-shadow(0 4px 3px #00000030)}
+@keyframes bob{50%{transform:rotate(-6deg) translateY(-5px)}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+h1{font-size:clamp(1.35rem,5.5vw,2.1rem);font-weight:800;line-height:1.4}
+.sub{color:var(--mut);margin-top:.1rem;font-size:.95rem}
+#inst{margin-inline-start:auto;padding:.6rem .9rem;font-size:.85rem}
+.bar{position:sticky;top:0;z-index:6;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:0 calc(var(--pad)*-1) .6rem;padding:.55rem var(--pad);padding-top:max(.55rem,env(safe-area-inset-top));background:#faf8ffd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bar:empty{display:none}
+.search{flex:1;min-width:140px;min-height:48px;border:2px solid #fff;background:#fff;border-radius:16px;padding:.6rem 1rem;font:inherit;color:var(--ink);box-shadow:0 6px 18px -10px #7c6fd066;outline:none}
 :focus-visible{outline:3px solid #8a7be0;outline-offset:2px}
-.btn{font:inherit;font-weight:600;border:0;cursor:pointer;border-radius:16px;padding:.75rem 1.1rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:#fff;box-shadow:0 5px 0 #e6e0f5,0 12px 20px -10px #7c6fd055;transition:transform .15s,box-shadow .15s}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #e6e0f5}
-.sq{width:46px;padding:.75rem 0}
-.mini{width:40px;padding:.55rem 0;border-radius:13px}
+.btn{font:inherit;font-weight:600;border:0;cursor:pointer;min-height:48px;border-radius:16px;padding:.6rem 1.1rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:#fff;box-shadow:0 4px 0 #e6e0f5,0 10px 18px -10px #7c6fd066;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #e6e0f5}
+.sq{width:48px;padding:.6rem 0}
+.mini{width:42px;min-height:42px;padding:.4rem 0;border-radius:13px}
 .t{display:none!important}
 body.teacher .t{display:inline-flex!important}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.6rem 1.3rem;perspective:900px}
-.card{background:#ffffffcc;border:2px solid var(--line);border-radius:28px;padding:1.3rem;display:flex;flex-direction:column;gap:1rem;box-shadow:0 18px 40px -22px #6a5bc477;backdrop-filter:blur(8px)}
-.tile{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:44px;position:relative;flex:none;background:linear-gradient(145deg,var(--a),var(--b));
- box-shadow:0 9px 0 -1px var(--d),0 22px 26px -10px var(--d),inset 0 3px 0 #ffffffb0;transform:rotateX(10deg) rotateY(-12deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.tile.sm{width:60px;height:60px;font-size:32px;border-radius:20px}
-.card:hover .tile{transform:rotateX(0) rotateY(0) translateY(-6px) scale(1.06)}
-.card h2{font-size:1.08rem;font-weight:700;line-height:1.6}
-.meta{color:var(--mut);font-size:.82rem;margin-top:.2rem}
-.acts{display:flex;gap:.5rem;margin-top:auto;flex-wrap:wrap}
-.go{flex:1;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 5px 0 var(--d)}
-.go:active{box-shadow:0 2px 0 var(--d)}
-.subj{display:flex;align-items:center;gap:1rem;margin:2.2rem 0 1.3rem;flex-wrap:wrap}
-.subj h2{font-size:1.3rem;font-weight:800}
-.subj .grow{flex:1;min-width:140px}
-.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:2.5rem 1rem;line-height:2}
+.chips{display:flex;gap:.55rem;overflow-x:auto;scrollbar-width:none;padding:.3rem var(--pad) .9rem;margin:0 calc(var(--pad)*-1)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:.45rem;padding:.6rem 1.05rem;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;box-shadow:0 4px 0 #e6e0f5}
+.chip.on{background:linear-gradient(145deg,var(--a,#d8ccff),var(--b,#a99bf5));box-shadow:0 4px 0 var(--d,#8a7be0)}
+.grid{display:grid;gap:1rem;perspective:900px}
+.cl{grid-template-columns:repeat(2,1fr)}
+.ls{grid-template-columns:1fr}
+.card{position:relative;border:2px solid var(--line);border-radius:26px;padding:1rem;box-shadow:0 16px 34px -22px #6a5bc488;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--a,#d8ccff) 26%,#fff),#fff 70%);animation:pop .5s both;animation-delay:calc(var(--i,0)*50ms);transition:transform .15s}
+.card:active{transform:scale(.97)}
+.card h2{font-size:1.02rem;font-weight:700;line-height:1.6}
+.card h2 a{color:inherit;text-decoration:none}
+.card h2 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.meta{color:var(--mut);font-size:.8rem;margin-top:.1rem}
+.cc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem;padding:1.3rem .8rem 1.1rem}
+.tile{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:40px;position:relative;flex:none;background:linear-gradient(145deg,var(--a),var(--b));
+ box-shadow:0 8px 0 -1px var(--d),0 18px 22px -10px var(--d),inset 0 3px 0 #ffffffb0;transform:rotateX(10deg) rotateY(-12deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile.sm{width:58px;height:58px;font-size:30px;border-radius:19px}
+.card:hover .tile{transform:rotateX(0) rotateY(0) translateY(-5px) scale(1.06)}
+.lc{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem}
+.play{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;color:#fff;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 4px 0 var(--d)}
+.acts{position:relative;z-index:2;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.4rem}
+.lc .acts{grid-column:1/-1;justify-content:flex-start;margin-top:0}
+.subj{display:flex;align-items:center;gap:.8rem;margin:1.6rem 0 .9rem;flex-wrap:wrap}
+.subj h2{font-size:1.2rem;font-weight:800}
+.subj .grow{flex:1;min-width:120px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:2.2rem 1rem;line-height:2}
 .empty b{display:block;font-size:3rem}
-.toast{position:fixed;inset:auto 50% 1.6rem auto;transform:translate(50%,30px);background:var(--ink);color:#fff;padding:.8rem 1.4rem;border-radius:16px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.toast{position:fixed;inset:auto 50% calc(1.4rem + env(safe-area-inset-bottom)) auto;transform:translate(50%,30px);background:var(--ink);color:#fff;padding:.8rem 1.4rem;border-radius:16px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
 .toast.on{opacity:1;transform:translate(50%,0)}
-footer{margin-top:3rem;text-align:center}
-footer button{background:none;border:0;color:var(--mut);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}
-dialog{border:0;border-radius:28px;padding:1.6rem;max-width:460px;width:92%;color:var(--ink);font-family:inherit;box-shadow:0 30px 80px -20px #4b3aa088;margin:auto}
-dialog::backdrop{background:#3d365655;backdrop-filter:blur(4px)}
-dialog h3{margin-bottom:.6rem}
-dialog input{width:100%;font:inherit;padding:.7rem 1rem;border:2px solid #e6e0f5;border-radius:14px;margin-top:.8rem}
+footer{margin-top:2.2rem;text-align:center}
+footer button{background:none;border:0;color:#b3aecb;font:inherit;font-size:.8rem;cursor:pointer;padding:.6rem}
+dialog{border:0;border-radius:28px;padding:1.5rem;max-width:460px;width:92%;color:var(--ink);font-family:inherit;box-shadow:0 30px 80px -20px #4b3aa088;margin:auto}
+dialog::backdrop{background:#3a335555;backdrop-filter:blur(4px)}
+dialog h3{margin-bottom:.4rem}
+dialog input{width:100%;font:inherit;padding:.8rem 1rem;border:2px solid #e6e0f5;border-radius:14px;margin-top:.8rem}
 dialog .h{color:var(--mut);font-size:.82rem;line-height:1.9;margin-top:.5rem}
 .row{display:flex;gap:.6rem;margin-top:1.2rem}
-.pri{flex:1;background:linear-gradient(145deg,#cbbcff,#a99bf5);box-shadow:0 5px 0 #8a7be0}
+.pri{flex:1;background:linear-gradient(145deg,#cbbcff,#a99bf5);box-shadow:0 4px 0 #8a7be0}
 #msg{margin-top:.7rem;font-size:.88rem;line-height:1.8}
+@media(min-width:640px){:root{--pad:1.5rem}.cl{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.ls{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}.logo{width:80px;height:80px;font-size:42px}}
+@media(max-width:639px){dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:28px 28px 0 0;padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -66,6 +92,7 @@ dialog .h{color:var(--mut);font-size:.82rem;line-height:1.9;margin-top:.5rem}
  <header>
   <div class="logo" aria-hidden="true"><span id="lg">🎓</span></div>
   <div><h1 id="h1">برنامه‌های آموزشی</h1><p class="sub" id="sb"></p></div>
+  <button class="btn" id="inst" hidden>📲 نصب برنامه</button>
  </header>
  <div class="bar" id="bar"></div>
  <main id="app" aria-live="polite"><div class="empty"><b>⏳</b>در حال بارگذاری…</div></main>
@@ -74,7 +101,6 @@ dialog .h{color:var(--mut);font-size:.82rem;line-height:1.9;margin-top:.5rem}
 
 <dialog id="tdlg">
  <h3>ورود معلم</h3>
- <p class="h">برای ساخت کلاس و بارگذاری درس، توکن گیت‌هاب لازم است. در گیت‌هاب: Settings ← Developer settings ← Fine-grained tokens. دسترسی Contents: Read and write فقط برای همین مخزن. توکن فقط روی همین دستگاه می‌ماند.</p>
  <input id="tok" type="password" dir="ltr" placeholder="github_pat_…" autocomplete="off">
  <div class="row"><button class="btn pri" id="tokOk">ورود</button><button class="btn" data-close>بستن</button></div>
 </dialog>
@@ -82,7 +108,7 @@ dialog .h{color:var(--mut);font-size:.82rem;line-height:1.9;margin-top:.5rem}
 <dialog id="udlg">
  <h3 id="utitle">بارگذاری درس</h3>
  <input id="files" type="file" accept=".html,.htm" multiple>
- <p class="h">نام فایل را انگلیسی بگذارید (مثلاً fractions-1.html) تا لینک کوتاه و تمیز شود. عنوان کارت از تگ title داخل فایل خوانده می‌شود.</p>
+ <p class="h">نام فایل را انگلیسی بگذارید (مثلاً fractions-1.html).</p>
  <p id="msg"></p>
  <div class="row"><button class="btn pri" id="upBtn">بارگذاری</button><button class="btn" data-close>بستن</button></div>
 </dialog>
@@ -176,49 +202,56 @@ function render(){
   document.body.classList.toggle('teacher',isT());
   $('#login').textContent=isT()?'خروج معلم':'ورود معلم';
   const C=cfg.classes.find(x=>x.id===cid);
-  if(!cid)return home();
+  if(!cid){
+    let lc='';try{lc=localStorage.getItem('last_c')||''}catch(e){}
+    if(!isT()&&cfg.classes.some(x=>x.id===lc)){history.replaceState(null,'','?c='+lc);return render()}
+    return home();
+  }
   if(!C){head('کلاس پیدا نشد','','🧭');$('#bar').innerHTML=`<a class="btn" href="${base}" data-nav>→ همه کلاس‌ها</a>`;$('#app').innerHTML='<div class="empty"><b>🧭</b>این کلاس وجود ندارد یا لینک قدیمی است.</div>';return}
+  try{localStorage.setItem('last_c',C.id)}catch(e){}
   cls(C,C.subjects.find(x=>x.id===sid));
 }
 function home(){
-  head('برنامه‌های آموزشی','کلاس خود را انتخاب کنید.','🎓');
+  head(isT()?'کلاس‌های من':'سلام 👋',isT()?'مدیریت کلاس‌ها و درس‌ها':'کلاس خودت را انتخاب کن','🎓');
   $('#bar').innerHTML='<button class="btn t" data-a="addC">＋ کلاس جدید</button>';
-  $('#app').innerHTML=`<div class="grid">${cfg.classes.map(c=>`
-   <article class="card" style="${pal(c.id)}">
+  $('#app').innerHTML=`<div class="grid cl">${cfg.classes.map((c,i)=>`
+   <article class="card cc" style="${pal(c.id)};--i:${Math.min(i,12)}">
     <div class="tile"><span>${CLS[hash(c.id)%CLS.length]}</span></div>
-    <div><h2>${esc(c.name)}</h2><div class="meta">${c.subjects.length} درس‌دهی، ${cnt(c.id)} فایل</div></div>
-    <div class="acts">
-     <a class="btn go" href="?c=${c.id}" data-nav>ورود به کلاس</a>
-     <button class="btn sq" data-a="copyC" data-c="${c.id}" title="کپی لینک کلاس" aria-label="کپی لینک کلاس">🔗</button>
-     <button class="btn sq" data-a="shareC" data-c="${c.id}" title="ارسال" aria-label="ارسال لینک کلاس">📤</button>
-     <button class="btn mini t" data-a="renC" data-c="${c.id}" title="تغییر نام" aria-label="تغییر نام">✏️</button>
-     <button class="btn mini t" data-a="delC" data-c="${c.id}" title="حذف" aria-label="حذف">🗑️</button>
-    </div></article>`).join('')||`<div class="empty"><b>🌱</b>هنوز کلاسی تعریف نشده است.<br><span class="t">با «کلاس جدید» شروع کنید.</span></div>`}</div>`;
+    <h2><a href="?c=${c.id}" data-nav>${esc(c.name)}</a></h2>
+    <div class="meta">${cnt(c.id)} درس و آموزش</div>
+    <div class="acts t">
+     <button class="btn sq" data-a="copyC" data-c="${c.id}" aria-label="کپی لینک کلاس">🔗</button>
+     <button class="btn sq" data-a="shareC" data-c="${c.id}" aria-label="ارسال">📤</button>
+     <button class="btn mini" data-a="renC" data-c="${c.id}" aria-label="تغییر نام">✏️</button>
+     <button class="btn mini" data-a="delC" data-c="${c.id}" aria-label="حذف">🗑️</button>
+    </div></article>`).join('')||`<div class="empty"><b>🌱</b>هنوز کلاسی تعریف نشده است.</div>`}</div>`;
 }
 function cls(C,S){
   const subs=S?[S]:C.subjects;
-  head(C.name+(S?' ، '+S.name:''),S?'درس‌های این بخش':'درس مورد نظر را پیدا کنید.',S?subIcon(S):CLS[hash(C.id)%CLS.length]);
-  const back=S?`<a class="btn" href="?c=${C.id}" data-nav>→ ${esc(C.name)}</a>`:(isT()?`<a class="btn" href="${base}" data-nav>→ همه کلاس‌ها</a>`:'');
-  $('#bar').innerHTML=`${back}<input class="search" id="q" type="search" placeholder="جستجوی درس…" aria-label="جستجو" value="${esc(q)}">
-   <button class="btn" data-a="copyC" data-c="${C.id}" ${S?`data-s="${S.id}"`:''}>🔗 کپی لینک ${S?'این درس‌دهی':'کلاس'}</button>
-   ${S?'':'<button class="btn t" data-a="addS" data-c="'+C.id+'">＋ درس‌دهی جدید</button>'}`;
+  head(C.name,S?S.name:'درس را انتخاب کن',S?subIcon(S):CLS[hash(C.id)%CLS.length]);
+  const back=S?`<a class="btn sq" href="?c=${C.id}" data-nav aria-label="بازگشت">→</a>`:(isT()?`<a class="btn sq" href="${base}" data-nav aria-label="همه کلاس‌ها">→</a>`:'');
+  $('#bar').innerHTML=`${back}<input class="search" id="q" type="search" placeholder="🔎 جستجوی درس…" aria-label="جستجو" value="${esc(q)}">
+   <button class="btn t" data-a="copyC" data-c="${C.id}" ${S?`data-s="${S.id}"`:''}>🔗 لینک</button>
+   ${S?'':'<button class="btn t" data-a="addS" data-c="'+C.id+'">＋ درس</button>'}`;
+  const chips=C.subjects.length>1?`<nav class="chips" aria-label="درس‌ها"><a class="chip${S?'':' on'}" href="?c=${C.id}" data-nav>✨ همه</a>${C.subjects.map(x=>`<a class="chip${S&&S.id===x.id?' on':''}" style="${pal(x.id)}" href="?c=${C.id}&s=${x.id}" data-nav>${subIcon(x)} ${esc(x.name)}</a>`).join('')}</nav>`:'';
+  let k=0;
   const out=subs.map(s=>{
     const L=lessons.filter(l=>l.c===C.id&&l.s===s.id&&(l.title+l.name).toLowerCase().includes(q.toLowerCase()));
     return `<section style="${pal(s.id)}"><div class="subj">
-     <div class="tile sm"><span>${subIcon(s)}</span></div>
+     ${S?'':`<div class="tile sm"><span>${subIcon(s)}</span></div>`}
      <div class="grow"><h2>${esc(s.name)}</h2><div class="meta">${cnt(C.id,s.id)} فایل</div></div>
-     ${S?'':`<a class="btn" href="?c=${C.id}&s=${s.id}" data-nav>فقط این درس</a><button class="btn sq" data-a="copyC" data-c="${C.id}" data-s="${s.id}" title="کپی لینک این درس‌دهی" aria-label="کپی لینک">🔗</button>`}
-     <button class="btn t" data-a="up" data-c="${C.id}" data-s="${s.id}">＋ افزودن فایل</button>
+     <button class="btn t" data-a="copyC" data-c="${C.id}" data-s="${s.id}" aria-label="کپی لینک این درس">🔗</button>
+     <button class="btn t" data-a="up" data-c="${C.id}" data-s="${s.id}">＋ فایل</button>
      <button class="btn mini t" data-a="renS" data-c="${C.id}" data-s="${s.id}" aria-label="تغییر نام">✏️</button>
      <button class="btn mini t" data-a="delS" data-c="${C.id}" data-s="${s.id}" aria-label="حذف">🗑️</button></div>
-     <div class="grid">${L.map(l=>`<article class="card"><div style="display:flex;gap:1rem;align-items:center"><div class="tile sm"><span>${subIcon(s)}</span></div>
-       <div><h2>${esc(l.title)}</h2><div class="meta">${fmt(l.date)}</div></div></div>
-       <div class="acts"><a class="btn go" href="${lUrl(l)}">ورود به درس</a>
-       <button class="btn sq" data-a="copyL" data-i="${lessons.indexOf(l)}" title="کپی لینک" aria-label="کپی لینک">🔗</button>
-       <button class="btn sq" data-a="shareL" data-i="${lessons.indexOf(l)}" title="ارسال" aria-label="ارسال">📤</button>
-       <button class="btn mini t" data-a="delL" data-i="${lessons.indexOf(l)}" aria-label="حذف">🗑️</button></div></article>`).join('')
-       ||`<div class="empty"><b>🌱</b>${q?'درسی با این نام نیست.':'هنوز فایلی در این بخش نیست.'}</div>`}</div></section>`}).join('');
-  $('#app').innerHTML=out||'<div class="empty"><b>🌱</b>هنوز درس‌دهی‌ای برای این کلاس تعریف نشده است.</div>';
+     <div class="grid ls">${L.map(l=>`<article class="card lc" style="--i:${Math.min(k++,12)}"><div class="tile sm"><span>${subIcon(s)}</span></div>
+       <div><h2><a href="${lUrl(l)}">${esc(l.title)}</a></h2><div class="meta">${fmt(l.date)}</div></div>
+       <span class="play" aria-hidden="true">▶</span>
+       <div class="acts t"><button class="btn sq" data-a="copyL" data-i="${lessons.indexOf(l)}" aria-label="کپی لینک">🔗</button>
+       <button class="btn sq" data-a="shareL" data-i="${lessons.indexOf(l)}" aria-label="ارسال">📤</button>
+       <button class="btn mini" data-a="delL" data-i="${lessons.indexOf(l)}" aria-label="حذف">🗑️</button></div></article>`).join('')
+       ||`<div class="empty"><b>🌱</b>${q?'درسی با این نام نیست.':'به‌زودی درس‌ها اضافه می‌شوند.'}</div>`}</div></section>`}).join('');
+  $('#app').innerHTML=chips+(out||'<div class="empty"><b>🌱</b>هنوز درسی برای این کلاس تعریف نشده است.</div>');
   const qi=$('#q');if(qi)qi.oninput=e=>{q=e.target.value;const p=e.target.selectionStart;cls(C,S);const n=$('#q');n.focus();n.setSelectionRange(p,p)};
 }
 
@@ -278,6 +311,19 @@ async function init(){
   render();
 }
 init();
+
+/* ---------- PWA ---------- */
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let dp=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!standalone)$('#inst').hidden=false});
+addEventListener('appinstalled',()=>{$('#inst').hidden=true;toast('برنامه نصب شد ✓')});
+if(ios&&!standalone)$('#inst').hidden=false;
+$('#inst').onclick=async()=>{
+  if(dp){dp.prompt();await dp.userChoice;dp=null;$('#inst').hidden=true}
+  else alert('در سافاری: دکمه اشتراک‌گذاری (مربع با فلش رو به بالا) را بزنید و گزینه Add to Home Screen را انتخاب کنید.');
+};
 </script>
 </body>
 </html>
